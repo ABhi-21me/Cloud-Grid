@@ -1,0 +1,120 @@
+schemaVersion: '2.2'
+description: >
+  Cloud_Grid Remediation Document — Executes AI-recommended
+  remediation commands on EC2 instances.
+parameters:
+  Issue:
+    type: String
+    description: Description of the detected issue
+    default: Unknown issue
+  Severity:
+    type: String
+    description: Severity level (CRITICAL, HIGH, MEDIUM, LOW)
+    default: MEDIUM
+    allowedValues:
+      - CRITICAL
+      - HIGH
+      - MEDIUM
+      - LOW
+  RemediationCommand:
+    type: String
+    description: The remediation command to execute
+  Action:
+    type: String
+    description: Human-readable description of the action
+    default: Automated remediation
+mainSteps:
+  - action: aws:runShellScript
+    name: LogStart
+    inputs:
+      runCommand:
+        - |
+          echo "=============================================="
+          echo "[CloudGrid] Remediation Started"
+          echo "Issue: {{ Issue }}"
+          echo "Severity: {{ Severity }}"
+          echo "Action: {{ Action }}"
+          echo "Time: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          echo "=============================================="
+          logger -t CloudGrid "Remediation started: {{ Issue }} [{{ Severity }}]"
+
+  - action: aws:runShellScript
+    name: CreateBackup
+    inputs:
+      runCommand:
+        - |
+          # Create backup of critical configs before remediation
+          BACKUP_DIR="/tmp/cloudgrid-backup-$(date +%s)"
+          mkdir -p "$BACKUP_DIR"
+
+          # Backup SSH config
+          [ -f /etc/ssh/sshd_config ] && cp /etc/ssh/sshd_config "$BACKUP_DIR/"
+
+          # Backup iptables rules
+          iptables-save > "$BACKUP_DIR/iptables-backup.rules" 2>/dev/null || true
+
+          # Backup firewalld rules (if applicable)
+          [ -d /etc/firewalld ] && cp -r /etc/firewalld "$BACKUP_DIR/" 2>/dev/null || true
+
+          echo "[CloudGrid] Backup created at $BACKUP_DIR"
+          logger -t CloudGrid "Config backup created at $BACKUP_DIR"
+
+  - action: aws:runShellScript
+    name: ExecuteRemediation
+    inputs:
+      runCommand:
+        - |
+          echo "[CloudGrid] Executing remediation command..."
+          echo "Command: {{ RemediationCommand }}"
+
+          # Execute the command
+          {{ RemediationCommand }}
+          EXIT_CODE=$?
+
+          if [ $EXIT_CODE -eq 0 ]; then
+            echo "[CloudGrid] ✅ Remediation command succeeded (exit code: 0)"
+            logger -t CloudGrid "Remediation succeeded: {{ Issue }}"
+          else
+            echo "[CloudGrid] ⚠️ Remediation command returned exit code: $EXIT_CODE"
+            logger -t CloudGrid "Remediation warning (exit $EXIT_CODE): {{ Issue }}"
+          fi
+
+  - action: aws:runShellScript
+    name: VerifyRemediation
+    inputs:
+      runCommand:
+        - |
+          echo "[CloudGrid] Verification checks..."
+
+          # Verify SSH service is running
+          if systemctl is-active --quiet sshd 2>/dev/null; then
+            echo "  ✅ SSH service: running"
+          else
+            echo "  ⚠️ SSH service: not running — attempting restart"
+            systemctl start sshd 2>/dev/null || true
+          fi
+
+          # Check system load
+          echo "  📊 System load: $(uptime)"
+
+          # Check listening ports
+          echo "  🔌 Listening ports:"
+          ss -tlnp 2>/dev/null | head -20
+
+          # Check iptables rules (if applicable)
+          echo "  🛡️ Firewall rules count: $(iptables -L -n 2>/dev/null | wc -l)"
+
+          echo "[CloudGrid] Verification complete"
+
+  - action: aws:runShellScript
+    name: LogCompletion
+    inputs:
+      runCommand:
+        - |
+          echo "=============================================="
+          echo "[CloudGrid] Remediation Complete"
+          echo "Issue: {{ Issue }}"
+          echo "Severity: {{ Severity }}"
+          echo "Time: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          echo "=============================================="
+          logger -t CloudGrid "Remediation complete: {{ Issue }} [{{ Severity }}]"

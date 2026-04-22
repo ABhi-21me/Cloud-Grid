@@ -1,0 +1,180 @@
+/* ============================================
+   CLOUD GRID — ULTRA-PREMIUM VERCEL/LINEAR DESIGN TOKENS
+   ============================================ */
+
+:root {
+  /* ---- Modern Core Colors (Neon/Cyber Accents) ---- */
+  --aws-squid-ink: #000000; 
+  --aws-smile: #8B5CF6; /* Vibrant Violet */
+  --aws-smile-hover: #A78BFA;
+  --aws-anchor: #3B82F6; /* Vercel Blue */
+  --aws-anchor-hover: #60A5FA;
+
+  /* ---- Deep Dark Backgrounds ---- */
+  --bg-primary: #000000; /* Pure black foundation */
+  --bg-secondary: #0A0A0A; /* Deep dark grey */
+  --bg-card: rgba(255, 255, 255, 0.03); /* Barely visible glass */
+  --bg-card-hover: rgba(255, 255, 255, 0.06);
+  --bg-sidebar: rgba(10, 10, 10, 0.75); 
+  --bg-sidebar-hover: rgba(255, 255, 255, 0.05);
+  --bg-sidebar-active: rgba(139, 92, 246, 0.15); /* Purple tint active */
+  --bg-input: rgba(255, 255, 255, 0.05);
+  --bg-header: rgba(0, 0, 0, 0.8); 
+  --bg-subheader: rgba(10, 10, 10, 0.85);
+  --bg-table-header: rgba(255, 255, 255, 0.02);
+  --bg-table-stripe: rgba(255, 255, 255, 0.01);
+  --bg-overlay: rgba(0, 0, 0, 0.8);
+  --bg-well: rgba(255, 255, 255, 0.02);
+
+  /* ---- Refined Severity Colors (Neon Tinted & Pastel) ---- */
+  --critical: #FF6B6B; /* Soft Pastel Rose */
+  --critical-bg: rgba(255, 107, 107, 0.15);
+  --critical-border: rgba(255, 107, 107, 0.25);
+  --high: #FFA06A; /* Soft Peach */
+  --high-bg: rgba(255, 160, 106, 0.15);
+  --high-border: rgba(255, 160, 106, 0.25);
+  --medium: #FFD166; /* Sunny Yellow */
+  --medium-bg: rgba(255, 209, 102, 0.15);
+  --medium-border: rgba(255, 209, 102, 0.25);
+  --low: #06D6A0; /* Mint Green */
+  --low-bg: rgba(6, 214, 160, 0.15);
+  --low-border: rgba(6, 214, 160, 0.25);
+
+  /* ---- Status Colors ---- */
+  --success: #06D6A0;
+  --success-bg: rgba(6, 214, 160, 0.15);
+  --success-border: rgba(6, 214, 160, 0.25);
+  --warning: #FFD166;
+  --warning-bg: rgba(255, 209, 102, 0.15);
+  --error: #FF6B6B;
+  --error-bg: rgba(255, 107, 107, 0.15);
+  --info: #845EC2; /* Dreamy Indigo */
+  --info-bg: rgba(132, 94, 194, 0.15);
+  --info-border: rgba(132, 94, 194, 0.25);
+
+  /* ---- Pure High-Contrast Typography ---- */
+  --text-primary: #EDEDED;
+  --text-secondary: #A1A1AA; /* Zinc 400 */
+  --text-muted: #71717A; /* Zinc 500 */
+  --text-link: #8B5CF6;
+  --text-inverse: #000000;
+  --text-heading: #FFFFFF;
+  --text-label: #A1A1AA;
+
+  /* ---- Micro-Borders ---- */
+  --border-color: rgba(255, 255, 255, 0.1);
+  --border-color-hover: rgba(255, 255, 255, 0.2);
+  --border-divider: rgba(255, 255, 255, 0.06);
+  --border-focus: #8B5CF6;
+
+  /* ---- Typography ---- */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 2rem;
+  --text-4xl: 2.5rem;
+
+  /* ---- Spacing ---- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-8: 2.5rem;
+  --space-10: 3rem;
+  --space-12: 4rem;
+
+  /* ---- Radius ---- */
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-full: 9999px;
+
+  /* ---- Ultra-Premium Dark Shadows (Glowing Depth) ---- */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.02);
+  --shadow-card-hover: 0 12px 30px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --shadow-float: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.1);
+  --shadow-inset: inset 0 2px 4px rgba(0, 0, 0, 0.5);
+
+  /* ---- Fluid Transitions ---- */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 300ms cubic-bezier(0.2, 0.8, 0.2, 1); /* Smoother elastic out */
+  --transition-slow: 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --transition-bounce: 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ---- Layout ---- */
+  --sidebar-width: 250px; /* Slightly wider */
+  --header-height: 56px; /* Taller, more breathing room */
+  --subheader-height: 56px;
+}
+
+
+/* ============================================
+   LIGHT MODE TOKENS
+   ============================================ */
+[data-theme='light'] {
+  --bg-primary: #F8FAFC;
+  --bg-secondary: #FFFFFF;
+  --bg-card: rgba(255, 255, 255, 0.75);
+  --bg-card-hover: rgba(255, 255, 255, 0.95);
+  --bg-sidebar: rgba(255, 255, 255, 0.85);
+  --bg-sidebar-hover: rgba(241, 245, 249, 0.8);
+  --bg-sidebar-active: rgba(99, 102, 241, 0.1);
+  --bg-input: #FFFFFF;
+  --bg-header: rgba(255, 255, 255, 0.85);
+  --bg-subheader: rgba(248, 250, 252, 0.85);
+  --bg-table-header: #F1F5F9;
+  --bg-table-stripe: rgba(248, 250, 252, 0.5);
+  --bg-overlay: rgba(15, 23, 42, 0.3);
+  --bg-well: #F1F5F9;
+
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+  --text-inverse: #FFFFFF;
+  --text-heading: #020617;
+  --text-label: #475569;
+
+  --border-color: rgba(0, 0, 0, 0.08);
+  --border-color-hover: rgba(0, 0, 0, 0.15);
+  --border-divider: rgba(0, 0, 0, 0.05);
+
+  --shadow-sm: 0 1px 2px rgba(0, 28, 36, 0.08), 0 0 1px rgba(0, 28, 36, 0.04);
+  --shadow-md: 0 2px 8px rgba(0, 28, 36, 0.1), 0 1px 2px rgba(0, 28, 36, 0.06);
+  --shadow-lg: 0 8px 24px rgba(0, 28, 36, 0.12), 0 2px 6px rgba(0, 28, 36, 0.06);
+  --shadow-xl: 0 16px 48px rgba(0, 28, 36, 0.14), 0 4px 12px rgba(0, 28, 36, 0.08);
+  --shadow-card: 0 1px 3px rgba(0, 28, 36, 0.06), 0 1px 2px rgba(0, 28, 36, 0.04);
+  --shadow-card-hover: 0 8px 25px rgba(0, 28, 36, 0.12), 0 3px 8px rgba(0, 28, 36, 0.08);
+  --shadow-float: 0 12px 36px rgba(0, 28, 36, 0.15), 0 4px 12px rgba(0, 28, 36, 0.1);
+  --shadow-inset: inset 0 2px 4px rgba(0, 28, 36, 0.06);
+}
+[data-theme='light'] body {
+  background-color: #FDFBF7;
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(255, 175, 189, 0.3), transparent 45%),
+    radial-gradient(circle at 90% 40%, rgba(255, 195, 160, 0.3), transparent 45%),
+    radial-gradient(circle at 60% 80%, rgba(161, 196, 253, 0.3), transparent 50%);
+}
+[data-theme='light'] .terminal {
+  background: #FFFFFF;
+}
+[data-theme='light'] .terminal-header {
+  background: #F8FAFC;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+[data-theme='light'] .aws-header-logo-text { color: #0F172A; }
+[data-theme='light'] .aws-header-link { color: #475569; }
+[data-theme='light'] .aws-header-link:hover { color: #0F172A; background: rgba(0,0,0,0.04); }
+[data-theme='light'] .aws-header-account { color: #475569; }
+[data-theme='light'] .aws-header-region { color: #475569; border-color: rgba(0,0,0,0.1); }
