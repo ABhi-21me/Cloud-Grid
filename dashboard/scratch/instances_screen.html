@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#8a5100",
+                        "surface-bright": "#f8f9fd",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed": "#101c2b",
+                        "on-secondary-container": "#576474",
+                        "on-primary-fixed-variant": "#693c00",
+                        "on-surface": "#191c1f",
+                        "outline": "#887361",
+                        "secondary-fixed-dim": "#bbc7db",
+                        "on-tertiary-fixed": "#171c23",
+                        "tertiary": "#5a5f67",
+                        "background": "#f8f9fd",
+                        "on-primary-container": "#653a00",
+                        "primary": "#8a5100",
+                        "on-surface-variant": "#554434",
+                        "secondary": "#535f70",
+                        "secondary-container": "#d4e1f5",
+                        "error": "#ba1a1a",
+                        "surface-container-highest": "#e1e2e6",
+                        "on-background": "#191c1f",
+                        "on-primary-fixed": "#2c1600",
+                        "on-tertiary-fixed-variant": "#42474f",
+                        "on-error": "#ffffff",
+                        "surface-container-low": "#f2f3f7",
+                        "primary-container": "#ff9900",
+                        "on-error-container": "#93000a",
+                        "surface": "#f8f9fd",
+                        "primary-fixed-dim": "#ffb86f",
+                        "inverse-primary": "#ffb86f",
+                        "surface-container-high": "#e7e8ec",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#dbc2ad",
+                        "secondary-fixed": "#d7e3f7",
+                        "surface-variant": "#e1e2e6",
+                        "primary-fixed": "#ffdcbd",
+                        "on-secondary": "#ffffff",
+                        "tertiary-container": "#adb1bb",
+                        "tertiary-fixed": "#dee2ec",
+                        "on-tertiary": "#ffffff",
+                        "surface-container": "#edeef2",
+                        "on-secondary-fixed-variant": "#3c4858",
+                        "tertiary-fixed-dim": "#c2c7d0",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-container": "#3f444c",
+                        "inverse-on-surface": "#eff1f5",
+                        "surface-dim": "#d9dade",
+                        "inverse-surface": "#2e3134"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "sidebar-width": "240px",
+                        "xs": "4px",
+                        "base": "4px",
+                        "sm": "8px",
+                        "topbar-height": "50px",
+                        "lg": "24px",
+                        "gutter": "20px",
+                        "xl": "32px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "h3": ["Inter"], "body-sm": ["Inter"], "h2": ["Inter"], "body-md": ["Inter"],
+                        "code": ["monospace"], "label-md": ["Inter"], "label-sm": ["Inter"], "h1": ["Inter"]
+                    },
+                    "fontSize": {
+                        "h3": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "body-sm": ["12px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "h2": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "code": ["13px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "700"}],
+                        "h1": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-surface-container-low text-on-surface antialiased">
+<!-- TopNavBar -->
+<header class="bg-slate-900 dark:bg-black text-slate-300 font-['Inter'] text-sm antialiased flex justify-between items-center w-full px-4 fixed top-0 z-50 h-[50px] border-b border-slate-700 dark:border-slate-800">
+<div class="flex items-center gap-6">
+<span class="text-lg font-black text-white tracking-tight cursor-pointer">CloudGrid</span>
+<div class="flex items-center bg-slate-800 px-3 py-1 rounded border border-slate-700">
+<span class="material-symbols-outlined text-[18px] mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-white placeholder-slate-400 text-xs w-64" placeholder="Search services, resources, and docs" type="text"/>
+</div>
+<nav class="hidden md:flex items-center gap-4">
+<a class="text-slate-300 hover:text-white transition-colors cursor-pointer" href="#">Services</a>
+<a class="text-slate-300 hover:text-white transition-colors cursor-pointer" href="#">Resource Groups</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1 cursor-pointer hover:bg-slate-800 px-2 py-1 rounded">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span class="text-xs">Region</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined cursor-pointer hover:text-white" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-white" data-icon="help">help</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-white" data-icon="settings">settings</span>
+<div class="w-7 h-7 rounded-full bg-slate-700 border border-slate-600 flex items-center justify-center cursor-pointer">
+<span class="material-symbols-outlined text-[20px]">account_circle</span>
+</div>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-[50px] bottom-0 w-[240px] bg-slate-50 dark:bg-slate-950 border-r border-slate-200 dark:border-slate-800 flex flex-col pt-4 font-['Inter'] text-[13px] font-medium z-40">
+<div class="px-4 mb-6">
+<div class="text-[11px] uppercase tracking-wider text-slate-500 font-bold mb-1">Monitoring</div>
+<div class="text-slate-900 dark:text-white font-bold">Infrastructure Security</div>
+</div>
+<nav class="flex-1 space-y-0.5 px-2">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all duration-150 rounded" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span> Dashboard
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 bg-white dark:bg-slate-900 border-l-4 border-orange-500 text-orange-600 dark:text-orange-400 font-bold transition-all duration-150 shadow-sm" href="#">
+<span class="material-symbols-outlined" data-icon="security" style="font-variation-settings: 'FILL' 1;">security</span> Security Hub
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all duration-150 rounded" href="#">
+<span class="material-symbols-outlined" data-icon="bolt">bolt</span> Automation
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all duration-150 rounded" href="#">
+<span class="material-symbols-outlined" data-icon="warning">warning</span> Incidents
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all duration-150 rounded" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span> Users
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all duration-150 rounded" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span> Settings
+            </a>
+</nav>
+<div class="px-4 py-4">
+<button class="w-full bg-orange-500 text-white font-bold py-2 rounded-sm text-sm hover:bg-orange-600 transition-colors shadow-sm">
+                Launch Instance
+            </button>
+</div>
+<div class="mt-auto border-t border-slate-200 dark:border-slate-800 p-2 space-y-0.5">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all duration-150 rounded" href="#">
+<span class="material-symbols-outlined" data-icon="contact_support">contact_support</span> Support
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all duration-150 rounded" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span> Documentation
+            </a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="ml-[240px] pt-[50px] pb-[40px] px-lg">
+<div class="max-w-[1400px] mx-auto py-md">
+<!-- Page Header -->
+<div class="flex justify-between items-end mb-lg">
+<div>
+<nav class="flex text-[11px] text-slate-500 mb-1 font-medium">
+<span class="hover:underline cursor-pointer">EC2</span>
+<span class="mx-1">/</span>
+<span class="text-slate-900 font-semibold">Instances</span>
+</nav>
+<div class="flex items-center gap-3">
+<h1 class="font-h1 text-h1 text-on-surface">EC2 Instances</h1>
+<span class="bg-surface-container-high px-2 py-0.5 rounded text-body-sm font-bold border border-outline-variant">248 Total</span>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-1.5 bg-surface-container-lowest border border-outline-variant text-body-md font-semibold hover:bg-surface-container-low transition-colors">Actions</button>
+<button class="px-4 py-1.5 bg-surface-container-lowest border border-outline-variant text-body-md font-semibold hover:bg-surface-container-low transition-colors">Instance state</button>
+<button class="px-4 py-1.5 bg-primary-container text-on-primary-fixed font-bold hover:opacity-90 transition-opacity flex items-center gap-2">
+                        Launch instances <span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+</div>
+</div>
+<!-- Dashboard Bento Summary -->
+<div class="grid grid-cols-4 gap-gutter mb-lg">
+<div class="bg-surface-container-lowest p-md border border-outline-variant rounded-sm shadow-sm">
+<div class="text-label-sm text-secondary-container mb-2 flex items-center justify-between">
+                        Running Instances
+                        <span class="material-symbols-outlined text-green-600" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="text-h2 font-h2 text-on-surface">242</div>
+<div class="text-[10px] text-green-600 font-bold mt-1">↑ 3% from last hour</div>
+</div>
+<div class="bg-surface-container-lowest p-md border border-outline-variant rounded-sm shadow-sm">
+<div class="text-label-sm text-secondary-container mb-2 flex items-center justify-between">
+                        Security Alerts
+                        <span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div class="text-h2 font-h2 text-on-surface">12</div>
+<div class="text-[10px] text-error font-bold mt-1">4 Critical Vulnerabilities</div>
+</div>
+<div class="bg-surface-container-lowest p-md border border-outline-variant rounded-sm shadow-sm">
+<div class="text-label-sm text-secondary-container mb-2 flex items-center justify-between">
+                        Avg CPU Utilization
+                        <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">insights</span>
+</div>
+<div class="text-h2 font-h2 text-on-surface">34.2%</div>
+<div class="w-full bg-surface-container mt-2 h-1 rounded-full overflow-hidden">
+<div class="bg-primary w-[34%] h-full"></div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-md border border-outline-variant rounded-sm shadow-sm">
+<div class="text-label-sm text-secondary-container mb-2 flex items-center justify-between">
+                        Storage Health
+                        <span class="material-symbols-outlined text-blue-500" style="font-variation-settings: 'FILL' 1;">storage</span>
+</div>
+<div class="text-h2 font-h2 text-on-surface">99.8%</div>
+<div class="text-[10px] text-blue-500 font-bold mt-1">All volumes operational</div>
+</div>
+</div>
+<!-- Filters & Search -->
+<div class="bg-white border border-outline-variant p-sm flex items-center gap-3 mb-base rounded-t-sm">
+<div class="flex-1 flex items-center border border-outline-variant px-3 py-1 rounded-sm focus-within:ring-2 focus-within:ring-primary">
+<span class="material-symbols-outlined text-slate-400 mr-2 text-[20px]">search</span>
+<input class="w-full border-none focus:ring-0 text-body-md placeholder-slate-400" placeholder="Filter by property or value (e.g. 'Status : running')" type="text"/>
+<span class="text-[11px] font-bold text-slate-400 bg-slate-100 px-1.5 rounded cursor-pointer">Clear</span>
+</div>
+<button class="material-symbols-outlined p-1 text-slate-600 hover:bg-slate-50 border border-transparent hover:border-slate-200">refresh</button>
+<button class="material-symbols-outlined p-1 text-slate-600 hover:bg-slate-50 border border-transparent hover:border-slate-200">settings</button>
+</div>
+<!-- Data Table -->
+<div class="bg-white border border-outline-variant rounded-b-sm shadow-sm overflow-x-auto">
+<table class="w-full text-left border-collapse min-w-[1000px]">
+<thead class="bg-surface-container-low text-label-sm text-secondary-container border-b border-outline-variant">
+<tr>
+<th class="px-4 py-2 w-8"><input class="rounded-sm border-outline-variant text-primary focus:ring-primary" type="checkbox"/></th>
+<th class="px-4 py-2 font-bold uppercase tracking-tight">Name</th>
+<th class="px-4 py-2 font-bold uppercase tracking-tight">Instance ID</th>
+<th class="px-4 py-2 font-bold uppercase tracking-tight">Status</th>
+<th class="px-4 py-2 font-bold uppercase tracking-tight">Type</th>
+<th class="px-4 py-2 font-bold uppercase tracking-tight">Risk Score</th>
+<th class="px-4 py-2 font-bold uppercase tracking-tight">Usage (CPU/MEM)</th>
+<th class="px-4 py-2 font-bold uppercase tracking-tight">Actions</th>
+</tr>
+</thead>
+<tbody class="text-body-md">
+<!-- Row 1 -->
+<tr class="border-b border-surface-container hover:bg-surface-container-low transition-colors group">
+<td class="px-4 py-2"><input class="rounded-sm border-outline-variant text-primary focus:ring-primary" type="checkbox"/></td>
+<td class="px-4 py-2 font-semibold">prod-api-cluster-01</td>
+<td class="px-4 py-2 text-primary font-medium hover:underline cursor-pointer font-code">i-0a2b4c6d8e0f2g4h6</td>
+<td class="px-4 py-2">
+<span class="flex items-center gap-1.5 text-green-700 font-medium">
+<span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span> running
+                                </span>
+</td>
+<td class="px-4 py-2 font-code text-xs text-slate-500">t3.xlarge</td>
+<td class="px-4 py-2">
+<div class="flex items-center gap-2">
+<div class="w-12 bg-slate-100 h-1.5 rounded-full overflow-hidden">
+<div class="bg-green-500 h-full w-[15%]"></div>
+</div>
+<span class="text-[10px] font-bold text-green-600">Low (12)</span>
+</div>
+</td>
+<td class="px-4 py-2">
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between text-[10px] font-bold text-slate-400"><span>CPU</span><span>42%</span></div>
+<div class="flex gap-[1px] h-3 items-end">
+<div class="w-[2px] bg-primary opacity-20 h-[20%]"></div>
+<div class="w-[2px] bg-primary opacity-30 h-[35%]"></div>
+<div class="w-[2px] bg-primary opacity-50 h-[50%]"></div>
+<div class="w-[2px] bg-primary opacity-70 h-[42%]"></div>
+<div class="w-[2px] bg-primary h-[80%]"></div>
+</div>
+</div>
+</td>
+<td class="px-4 py-2">
+<div class="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="text-[11px] font-bold px-2 py-1 border border-outline-variant hover:bg-slate-50">Scan</button>
+<button class="text-[11px] font-bold px-2 py-1 text-primary hover:bg-orange-50 border border-transparent">Details</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="border-b border-surface-container hover:bg-surface-container-low transition-colors group">
+<td class="px-4 py-2"><input class="rounded-sm border-outline-variant text-primary focus:ring-primary" type="checkbox"/></td>
+<td class="px-4 py-2 font-semibold">staging-db-replica</td>
+<td class="px-4 py-2 text-primary font-medium hover:underline cursor-pointer font-code">i-9k8j7i6h5g4f3e2d1</td>
+<td class="px-4 py-2">
+<span class="flex items-center gap-1.5 text-slate-500 font-medium">
+<span class="w-2 h-2 rounded-full bg-slate-400"></span> stopped
+                                </span>
+</td>
+<td class="px-4 py-2 font-code text-xs text-slate-500">m5.2xlarge</td>
+<td class="px-4 py-2">
+<div class="flex items-center gap-2">
+<div class="w-12 bg-slate-100 h-1.5 rounded-full overflow-hidden">
+<div class="bg-error h-full w-[88%]"></div>
+</div>
+<span class="text-[10px] font-bold text-error">High (88)</span>
+</div>
+</td>
+<td class="px-4 py-2">
+<div class="flex flex-col gap-1 grayscale opacity-50">
+<div class="flex items-center justify-between text-[10px] font-bold text-slate-400"><span>CPU</span><span>0%</span></div>
+<div class="flex gap-[1px] h-3 items-end">
+<div class="w-[2px] bg-slate-300 h-[10%]"></div>
+<div class="w-[2px] bg-slate-300 h-[10%]"></div>
+<div class="w-[2px] bg-slate-300 h-[10%]"></div>
+</div>
+</div>
+</td>
+<td class="px-4 py-2">
+<div class="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="text-[11px] font-bold px-2 py-1 border border-outline-variant hover:bg-slate-50">Scan</button>
+<button class="text-[11px] font-bold px-2 py-1 text-primary hover:bg-orange-50 border border-transparent">Details</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="border-b border-surface-container hover:bg-surface-container-low transition-colors group">
+<td class="px-4 py-2"><input class="rounded-sm border-outline-variant text-primary focus:ring-primary" type="checkbox"/></td>
+<td class="px-4 py-2 font-semibold">dev-web-server-04</td>
+<td class="px-4 py-2 text-primary font-medium hover:underline cursor-pointer font-code">i-5p4q3r2s1t0u9v8w</td>
+<td class="px-4 py-2">
+<span class="flex items-center gap-1.5 text-green-700 font-medium">
+<span class="w-2 h-2 rounded-full bg-green-500"></span> running
+                                </span>
+</td>
+<td class="px-4 py-2 font-code text-xs text-slate-500">c5.large</td>
+<td class="px-4 py-2">
+<div class="flex items-center gap-2">
+<div class="w-12 bg-slate-100 h-1.5 rounded-full overflow-hidden">
+<div class="bg-yellow-500 h-full w-[45%]"></div>
+</div>
+<span class="text-[10px] font-bold text-yellow-600">Med (45)</span>
+</div>
+</td>
+<td class="px-4 py-2">
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between text-[10px] font-bold text-slate-400"><span>MEM</span><span>78%</span></div>
+<div class="flex gap-[1px] h-3 items-end">
+<div class="w-[2px] bg-primary h-[40%]"></div>
+<div class="w-[2px] bg-primary h-[60%]"></div>
+<div class="w-[2px] bg-primary h-[90%]"></div>
+<div class="w-[2px] bg-primary h-[75%]"></div>
+<div class="w-[2px] bg-primary h-[78%]"></div>
+</div>
+</div>
+</td>
+<td class="px-4 py-2">
+<div class="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="text-[11px] font-bold px-2 py-1 border border-outline-variant hover:bg-slate-50">Scan</button>
+<button class="text-[11px] font-bold px-2 py-1 text-primary hover:bg-orange-50 border border-transparent">Details</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="border-b border-surface-container hover:bg-surface-container-low transition-colors group">
+<td class="px-4 py-2"><input class="rounded-sm border-outline-variant text-primary focus:ring-primary" type="checkbox"/></td>
+<td class="px-4 py-2 font-semibold">legacy-auth-service</td>
+<td class="px-4 py-2 text-primary font-medium hover:underline cursor-pointer font-code">i-9z8y7x6w5v4u3t2s</td>
+<td class="px-4 py-2">
+<span class="flex items-center gap-1.5 text-yellow-700 font-medium">
+<span class="material-symbols-outlined text-[14px]">refresh</span> rebooting
+                                </span>
+</td>
+<td class="px-4 py-2 font-code text-xs text-slate-500">r5.large</td>
+<td class="px-4 py-2">
+<div class="flex items-center gap-2">
+<div class="w-12 bg-slate-100 h-1.5 rounded-full overflow-hidden">
+<div class="bg-green-500 h-full w-[22%]"></div>
+</div>
+<span class="text-[10px] font-bold text-green-600">Low (22)</span>
+</div>
+</td>
+<td class="px-4 py-2">
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between text-[10px] font-bold text-slate-400"><span>CPU</span><span>12%</span></div>
+<div class="flex gap-[1px] h-3 items-end">
+<div class="w-[2px] bg-primary opacity-20 h-[50%]"></div>
+<div class="w-[2px] bg-primary opacity-20 h-[30%]"></div>
+<div class="w-[2px] bg-primary opacity-20 h-[12%]"></div>
+</div>
+</div>
+</td>
+<td class="px-4 py-2">
+<div class="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="text-[11px] font-bold px-2 py-1 border border-outline-variant hover:bg-slate-50">Scan</button>
+<button class="text-[11px] font-bold px-2 py-1 text-primary hover:bg-orange-50 border border-transparent">Details</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="px-4 py-2 flex items-center justify-between bg-surface-container-low text-body-sm text-slate-500 border-t border-outline-variant">
+<div class="flex items-center gap-4">
+<span>Items per page: <b>10</b> <span class="material-symbols-outlined text-[16px]">expand_more</span></span>
+<span>Showing 1-4 of 248 instances</span>
+</div>
+<div class="flex items-center gap-1">
+<button class="material-symbols-outlined text-slate-400 cursor-not-allowed">chevron_left</button>
+<button class="w-6 h-6 bg-primary text-white font-bold flex items-center justify-center rounded-sm">1</button>
+<button class="w-6 h-6 hover:bg-slate-200 flex items-center justify-center rounded-sm">2</button>
+<button class="w-6 h-6 hover:bg-slate-200 flex items-center justify-center rounded-sm">3</button>
+<span class="px-1">...</span>
+<button class="w-6 h-6 hover:bg-slate-200 flex items-center justify-center rounded-sm">25</button>
+<button class="material-symbols-outlined text-slate-600">chevron_right</button>
+</div>
+</div>
+</div>
+<!-- Asymmetric Informational Cards (Insights) -->
+<div class="grid grid-cols-12 gap-gutter mt-lg">
+<div class="col-span-12 lg:col-span-8 bg-white border border-outline-variant rounded-sm p-md">
+<h3 class="font-h3 text-h3 mb-4">Instance Distribution by Region</h3>
+<div class="flex items-end justify-between gap-4 h-48 border-b border-surface-container-high pb-2">
+<div class="flex flex-col items-center flex-1">
+<div class="w-full bg-primary-container opacity-90 h-[100%] rounded-t-sm relative group">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">84 Instances</div>
+</div>
+<span class="text-[10px] font-bold mt-2 text-slate-500 uppercase">US-EAST-1</span>
+</div>
+<div class="flex flex-col items-center flex-1">
+<div class="w-full bg-primary-container opacity-70 h-[65%] rounded-t-sm relative group">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">54 Instances</div>
+</div>
+<span class="text-[10px] font-bold mt-2 text-slate-500 uppercase">EU-WEST-1</span>
+</div>
+<div class="flex flex-col items-center flex-1">
+<div class="w-full bg-primary-container opacity-50 h-[40%] rounded-t-sm relative group">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">32 Instances</div>
+</div>
+<span class="text-[10px] font-bold mt-2 text-slate-500 uppercase">AP-SOUTHEAST-2</span>
+</div>
+<div class="flex flex-col items-center flex-1">
+<div class="w-full bg-primary-container opacity-30 h-[25%] rounded-t-sm relative group">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">21 Instances</div>
+</div>
+<span class="text-[10px] font-bold mt-2 text-slate-500 uppercase">US-WEST-2</span>
+</div>
+<div class="flex flex-col items-center flex-1">
+<div class="w-full bg-primary-container opacity-10 h-[10%] rounded-t-sm relative group">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">9 Instances</div>
+</div>
+<span class="text-[10px] font-bold mt-2 text-slate-500 uppercase">SA-EAST-1</span>
+</div>
+</div>
+</div>
+<div class="col-span-12 lg:col-span-4 bg-primary text-white border border-primary rounded-sm p-md relative overflow-hidden">
+<!-- Glassmorphism Effect Over Background Pattern -->
+<div class="absolute -right-10 -bottom-10 w-40 h-40 bg-white opacity-10 rounded-full blur-3xl"></div>
+<div class="relative z-10">
+<h3 class="font-h3 text-h3 mb-2 flex items-center gap-2">
+<span class="material-symbols-outlined">bolt</span>
+                            System Optimization
+                        </h3>
+<p class="text-body-sm opacity-90 mb-4 leading-relaxed">
+                            We've identified <b>14 underutilized instances</b> that could be downsized to save approximately <b>$420/month</b>.
+                        </p>
+<div class="space-y-3">
+<div class="bg-white/10 p-2 rounded border border-white/20">
+<div class="text-[10px] font-bold uppercase opacity-80 mb-1">Recommended Action</div>
+<div class="text-body-sm font-semibold">Change t3.xlarge → t3.medium</div>
+<div class="text-[10px] mt-1 text-orange-200">Impact: High Savings</div>
+</div>
+<button class="w-full bg-white text-primary font-bold py-2 rounded-sm text-sm hover:bg-slate-100 transition-colors">
+                                View Recommendations
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-white dark:bg-slate-950 font-['Inter'] text-[11px] text-slate-500 flex justify-between items-center w-full px-6 py-2 fixed bottom-0 z-40 ml-[240px] border-t border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-4">
+<span>© 2024 CloudGrid Security. All systems operational.</span>
+<div class="flex gap-2">
+<a class="hover:underline" href="#">Privacy Policy</a>
+<a class="hover:underline" href="#">Terms of Service</a>
+<a class="hover:underline" href="#">Cookie Preferences</a>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<span class="hover:text-slate-900 dark:hover:text-white cursor-pointer">Feedback</span>
+<span class="w-1 h-1 bg-slate-300 rounded-full"></span>
+<span class="text-green-600 font-bold">● Network: 12ms</span>
+</div>
+</footer>
+</body></html>

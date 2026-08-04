@@ -26,6 +26,7 @@ export function getToken() {
 export function clearToken() {
   localStorage.removeItem(TOKEN_KEY);
   localStorage.removeItem(USER_KEY);
+  localStorage.removeItem('cloudgrid_active_cred');
 }
 
 /**
@@ -76,4 +77,40 @@ export function logout() {
   clearToken();
   window.location.hash = 'login';
   window.location.reload();
+}
+
+/**
+ * Multi-Account: Manage the active AWS Credential ID
+ */
+export function setActiveCredentialId(id) {
+  if (!id) localStorage.removeItem('cloudgrid_active_cred');
+  else localStorage.setItem('cloudgrid_active_cred', id);
+}
+
+export function getActiveCredentialId() {
+  return localStorage.getItem('cloudgrid_active_cred');
+}
+
+/**
+ * Region: Manage the active AWS Region
+ */
+export function setActiveRegion(region) {
+  if (!region) localStorage.removeItem('cloudgrid_active_region');
+  else localStorage.setItem('cloudgrid_active_region', region);
+}
+
+export function getActiveRegion() {
+  return localStorage.getItem('cloudgrid_active_region');
+}
+
+/**
+ * Persistence for the active credential label to prevent UI flicker
+ */
+export function setActiveCredentialLabel(label) {
+  if (!label) localStorage.removeItem('cloudgrid_active_cred_label');
+  else localStorage.setItem('cloudgrid_active_cred_label', label);
+}
+
+export function getActiveCredentialLabel() {
+  return localStorage.getItem('cloudgrid_active_cred_label') || "Select Account";
 }

@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cloud Grid Mission Control</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "error": "#ba1a1a",
+                      "outline-variant": "#c2c6d9",
+                      "surface-container-low": "#f2f3ff",
+                      "on-surface": "#191b24",
+                      "outline": "#737687",
+                      "on-primary-container": "#f3f3ff",
+                      "on-secondary-fixed-variant": "#38485d",
+                      "on-tertiary-fixed": "#390c00",
+                      "secondary-fixed-dim": "#b7c8e1",
+                      "error-container": "#ffdad6",
+                      "surface-tint": "#0053da",
+                      "tertiary-container": "#c84000",
+                      "secondary-fixed": "#d3e4fe",
+                      "on-primary": "#ffffff",
+                      "primary": "#004cca",
+                      "on-background": "#191b24",
+                      "secondary": "#505f76",
+                      "surface-container-highest": "#e1e2ee",
+                      "inverse-primary": "#b4c5ff",
+                      "tertiary": "#9e3100",
+                      "surface": "#faf8ff",
+                      "surface-container": "#ecedfa",
+                      "on-surface-variant": "#424656",
+                      "tertiary-fixed-dim": "#ffb59c",
+                      "primary-fixed": "#dbe1ff",
+                      "on-secondary-container": "#54647a",
+                      "on-error": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "primary-container": "#0062ff",
+                      "on-primary-fixed": "#00174b",
+                      "on-secondary-fixed": "#0b1c30",
+                      "on-tertiary": "#ffffff",
+                      "inverse-surface": "#2e303a",
+                      "primary-fixed-dim": "#b4c5ff",
+                      "on-error-container": "#93000a",
+                      "tertiary-fixed": "#ffdbcf",
+                      "secondary-container": "#d0e1fb",
+                      "surface-container-high": "#e7e7f4",
+                      "surface-dim": "#d8d9e6",
+                      "on-tertiary-container": "#fff1ed",
+                      "background": "#faf8ff",
+                      "surface-variant": "#e1e2ee",
+                      "surface-bright": "#faf8ff",
+                      "on-primary-fixed-variant": "#003ea8",
+                      "on-tertiary-fixed-variant": "#832700",
+                      "surface-container-lowest": "#ffffff",
+                      "inverse-on-surface": "#eff0fd"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "lg": "24px",
+                      "container-margin": "24px",
+                      "md": "16px",
+                      "xs": "4px",
+                      "gutter": "16px",
+                      "sm": "8px",
+                      "xl": "32px",
+                      "base": "4px"
+              },
+              "fontFamily": {
+                      "display": ["Inter"],
+                      "label-md": ["Inter"],
+                      "h2": ["Inter"],
+                      "code": ["monospace"],
+                      "body-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "h3": ["Inter"],
+                      "h1": ["Inter"],
+                      "body-sm": ["Inter"]
+              },
+              "fontSize": {
+                      "display": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                      "h2": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "code": ["13px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "h3": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "h1": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+              }
+            }
+          }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background min-h-screen">
+<!-- Sidebar Navigation -->
+<aside class="fixed left-0 top-0 h-screen w-64 border-r border-slate-200 bg-slate-50 flex flex-col py-6 z-50">
+<div class="px-6 mb-8">
+<h2 class="text-lg font-black text-slate-900 tracking-tight">Cloud Grid</h2>
+<p class="text-[11px] uppercase tracking-widest font-bold text-slate-500">Enterprise Security</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center px-6 py-3 space-x-3 bg-blue-50 text-blue-600 border-r-2 border-blue-600 rounded-r-md transition-all font-medium text-[13px] tracking-wide" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Mission Control</span>
+</a>
+<a class="flex items-center px-6 py-3 space-x-3 text-slate-600 hover:bg-slate-200/50 transition-all font-medium text-[13px] tracking-wide" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span>Scan History</span>
+</a>
+<a class="flex items-center px-6 py-3 space-x-3 text-slate-600 hover:bg-slate-200/50 transition-all font-medium text-[13px] tracking-wide" href="#">
+<span class="material-symbols-outlined" data-icon="security">security</span>
+<span>Threat Library</span>
+</a>
+<a class="flex items-center px-6 py-3 space-x-3 text-slate-600 hover:bg-slate-200/50 transition-all font-medium text-[13px] tracking-wide" href="#">
+<span class="material-symbols-outlined" data-icon="assignment_turned_in">assignment_turned_in</span>
+<span>Remediation Plans</span>
+</a>
+<a class="flex items-center px-6 py-3 space-x-3 text-slate-600 hover:bg-slate-200/50 transition-all font-medium text-[13px] tracking-wide" href="#">
+<span class="material-symbols-outlined" data-icon="assessment">assessment</span>
+<span>Compliance Reports</span>
+</a>
+<a class="flex items-center px-6 py-3 space-x-3 text-slate-600 hover:bg-slate-200/50 transition-all font-medium text-[13px] tracking-wide" href="#">
+<span class="material-symbols-outlined" data-icon="account_tree">account_tree</span>
+<span>Connected Accounts</span>
+</a>
+<a class="flex items-center px-6 py-3 space-x-3 text-slate-600 hover:bg-slate-200/50 transition-all font-medium text-[13px] tracking-wide" href="#">
+<span class="material-symbols-outlined" data-icon="admin_panel_settings">admin_panel_settings</span>
+<span>Access Control</span>
+</a>
+</nav>
+<div class="px-6 pt-6 mt-6 border-t border-slate-200 space-y-1">
+<a class="flex items-center py-3 space-x-3 text-slate-600 hover:bg-slate-200/50 transition-all font-medium text-[13px] tracking-wide" href="#">
+<span class="material-symbols-outlined" data-icon="contact_support">contact_support</span>
+<span>Support</span>
+</a>
+<a class="flex items-center py-3 space-x-3 text-slate-600 hover:bg-slate-200/50 transition-all font-medium text-[13px] tracking-wide" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span>Sign Out</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 min-h-screen">
+<!-- Top Navigation Bar -->
+<header class="flex justify-between items-center h-16 px-lg w-full bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+<div class="flex items-center bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200">
+<span class="material-symbols-outlined text-slate-400 mr-2 text-[20px]" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm w-64 p-0" placeholder="Search infrastructure..." type="text"/>
+</div>
+<div class="flex items-center space-x-4">
+<div class="flex items-center space-x-1">
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-white"></span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="bolt">bolt</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+</div>
+<div class="h-8 w-px bg-slate-200 mx-1"></div>
+<div class="flex items-center space-x-3 ml-2 cursor-pointer hover:bg-slate-50 p-1.5 rounded-lg transition-colors">
+<div class="text-right hidden sm:block">
+<p class="font-label-md text-on-surface leading-none">Alex Rivera</p>
+<p class="text-[10px] text-slate-500 font-medium">SecOps Manager</p>
+</div>
+<img class="h-9 w-9 rounded-full object-cover border border-slate-200" data-alt="professional male portrait for user profile avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKmcbTLBprdWWnaaJGdkwGKd7Vya3X8zPnv9cFyrOUi2PmEUyi__xNNsqp8HsGA7jJixgLvP1VLuZzoWVkAmwgbE-HsVPHEdp7N4UOZz0cwdPQzXmhIr9HGep7cj6KfysV-legxlfgAE2Q4iUEKh1m4dZIalLbyF4QyeoaDzxU1sP0kHahKngiHIy3p2DzoP8nvUfu5u11A_kwqMM91EMjc91yQIJSIzzGhPl6kdWlSMwjCIkpVueS-XNtmIGzwH_4-SprB8nu4QU"/>
+</div>
+</div>
+</header>
+<!-- Dashboard Content -->
+<div class="p-lg space-y-lg">
+<!-- Summary Section -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-gutter">
+<!-- Card 1 -->
+<div class="bg-white p-md rounded-lg border border-slate-200 shadow-[0px_1px_3px_rgba(0,0,0,0.05)] hover:shadow-[0px_10px_15px_-3px_rgba(0,0,0,0.08)] transition-all">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-blue-50 text-blue-600 rounded-lg">
+<span class="material-symbols-outlined" data-icon="radar">radar</span>
+</div>
+<span class="flex items-center text-green-600 text-[12px] font-bold">
+<span class="material-symbols-outlined text-[16px] mr-0.5" data-icon="trending_up">trending_up</span>
+                            +12%
+                        </span>
+</div>
+<p class="text-slate-500 font-label-md">Total Scans</p>
+<h3 class="text-h1 font-h1 text-on-surface">1,482</h3>
+<p class="text-[11px] text-slate-400 mt-1">Across 4 cloud environments</p>
+</div>
+<!-- Card 2 -->
+<div class="bg-white p-md rounded-lg border border-slate-200 shadow-[0px_1px_3px_rgba(0,0,0,0.05)] hover:shadow-[0px_10px_15px_-3px_rgba(0,0,0,0.08)] transition-all">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-error-container text-error rounded-lg">
+<span class="material-symbols-outlined" data-icon="security_update_warning">security_update_warning</span>
+</div>
+<span class="flex items-center text-error text-[12px] font-bold">
+<span class="material-symbols-outlined text-[16px] mr-0.5" data-icon="trending_up">trending_up</span>
+                            +5.2%
+                        </span>
+</div>
+<p class="text-slate-500 font-label-md">Threats Detected</p>
+<h3 class="text-h1 font-h1 text-on-surface">142</h3>
+<p class="text-[11px] text-slate-400 mt-1">24 critical, 58 high priority</p>
+</div>
+<!-- Card 3 -->
+<div class="bg-white p-md rounded-lg border border-slate-200 shadow-[0px_1px_3px_rgba(0,0,0,0.05)] hover:shadow-[0px_10px_15px_-3px_rgba(0,0,0,0.08)] transition-all">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-secondary-container text-on-secondary-container rounded-lg">
+<span class="material-symbols-outlined" data-icon="auto_fix_high">auto_fix_high</span>
+</div>
+<span class="flex items-center text-green-600 text-[12px] font-bold">
+<span class="material-symbols-outlined text-[16px] mr-0.5" data-icon="trending_down">trending_down</span>
+                            -8%
+                        </span>
+</div>
+<p class="text-slate-500 font-label-md">Remediations</p>
+<h3 class="text-h1 font-h1 text-on-surface">94</h3>
+<p class="text-[11px] text-slate-400 mt-1">66% automated resolution</p>
+</div>
+<!-- Card 4 -->
+<div class="bg-white p-md rounded-lg border border-slate-200 shadow-[0px_1px_3px_rgba(0,0,0,0.05)] hover:shadow-[0px_10px_15px_-3px_rgba(0,0,0,0.08)] transition-all">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-green-50 text-green-600 rounded-lg">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+</div>
+<span class="flex items-center text-green-600 text-[12px] font-bold">
+<span class="material-symbols-outlined text-[16px] mr-0.5" data-icon="trending_up">trending_up</span>
+                            +3%
+                        </span>
+</div>
+<p class="text-slate-500 font-label-md">Overall Health</p>
+<h3 class="text-h1 font-h1 text-on-surface">98.2%</h3>
+<p class="text-[11px] text-slate-400 mt-1">Global compliance score</p>
+</div>
+</div>
+<!-- Middle Section: Visualizations -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left: Threat Severity Breakdown -->
+<div class="lg:col-span-5 bg-white rounded-lg border border-slate-200 p-lg shadow-[0px_1px_3px_rgba(0,0,0,0.05)] flex flex-col">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-h3 font-h3 text-on-surface">Threat Severity Breakdown</h3>
+<button class="p-1 hover:bg-slate-50 rounded"><span class="material-symbols-outlined text-slate-400" data-icon="more_vert">more_vert</span></button>
+</div>
+<div class="flex-1 flex flex-col items-center justify-center py-6">
+<div class="relative w-48 h-48 mb-8">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 100 100">
+<!-- Donut Segments -->
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#F1F5F9" stroke-width="12"></circle>
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#ba1a1a" stroke-dasharray="251.2" stroke-dashoffset="188.4" stroke-width="12"></circle>
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#9e3100" stroke-dasharray="251.2" stroke-dashoffset="125.6" stroke-width="12"></circle>
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#505f76" stroke-dasharray="251.2" stroke-dashoffset="62.8" stroke-width="12"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-display font-display text-on-surface">142</span>
+<span class="text-label-md text-slate-400">TOTAL</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-x-8 gap-y-3 w-full max-w-xs">
+<div class="flex items-center">
+<span class="w-3 h-3 rounded-full bg-error mr-2"></span>
+<span class="text-body-sm text-slate-600">Critical</span>
+<span class="ml-auto font-bold text-slate-900">24</span>
+</div>
+<div class="flex items-center">
+<span class="w-3 h-3 rounded-full bg-tertiary mr-2"></span>
+<span class="text-body-sm text-slate-600">High</span>
+<span class="ml-auto font-bold text-slate-900">58</span>
+</div>
+<div class="flex items-center">
+<span class="w-3 h-3 rounded-full bg-secondary mr-2"></span>
+<span class="text-body-sm text-slate-600">Medium</span>
+<span class="ml-auto font-bold text-slate-900">42</span>
+</div>
+<div class="flex items-center">
+<span class="w-3 h-3 rounded-full bg-slate-200 mr-2"></span>
+<span class="text-body-sm text-slate-600">Low</span>
+<span class="ml-auto font-bold text-slate-900">18</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right: Threats by Category -->
+<div class="lg:col-span-7 bg-white rounded-lg border border-slate-200 p-lg shadow-[0px_1px_3px_rgba(0,0,0,0.05)]">
+<div class="flex justify-between items-center mb-8">
+<h3 class="text-h3 font-h3 text-on-surface">Threats by Category</h3>
+<div class="flex items-center space-x-2">
+<span class="text-xs text-slate-500">Live feed</span>
+<span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+</div>
+</div>
+<div class="space-y-6">
+<!-- Category Item -->
+<div>
+<div class="flex justify-between mb-2">
+<span class="text-body-sm font-medium text-slate-700">IAM Misconfigurations</span>
+<span class="text-body-sm font-bold text-on-surface">42</span>
+</div>
+<div class="h-3 w-full bg-slate-200 overflow-hidden">
+<div class="h-full bg-primary" style="width: 82%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between mb-2">
+<span class="text-body-sm font-medium text-slate-700">Unencrypted S3 Buckets</span>
+<span class="text-body-sm font-bold text-on-surface">28</span>
+</div>
+<div class="h-3 w-full bg-slate-200 overflow-hidden">
+<div class="h-full bg-primary" style="width: 55%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between mb-2">
+<span class="text-body-sm font-medium text-slate-700">Exposed RDS Instances</span>
+<span class="text-body-sm font-bold text-on-surface">16</span>
+</div>
+<div class="h-3 w-full bg-slate-200 overflow-hidden">
+<div class="h-full bg-primary" style="width: 35%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between mb-2">
+<span class="text-body-sm font-medium text-slate-700">VPC Flow Log Disabled</span>
+<span class="text-body-sm font-bold text-on-surface">56</span>
+</div>
+<div class="h-3 w-full bg-slate-200 overflow-hidden">
+<div class="h-full bg-primary" style="width: 92%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Section -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Recent Activity Table -->
+<div class="lg:col-span-8 bg-white rounded-lg border border-slate-200 shadow-[0px_1px_3px_rgba(0,0,0,0.05)] overflow-hidden">
+<div class="p-md flex justify-between items-center border-b border-slate-100">
+<h3 class="text-h3 font-h3 text-on-surface">Recent Activity</h3>
+<button class="text-primary text-body-sm font-medium hover:underline">View all logs</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-slate-50 border-b border-slate-200">
+<tr>
+<th class="px-md py-3 text-label-md text-slate-500 uppercase tracking-wider">Timestamp</th>
+<th class="px-md py-3 text-label-md text-slate-500 uppercase tracking-wider">Event Source</th>
+<th class="px-md py-3 text-label-md text-slate-500 uppercase tracking-wider">Risk Level</th>
+<th class="px-md py-3 text-label-md text-slate-500 uppercase tracking-wider">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<tr class="hover:bg-slate-50/50 transition-colors">
+<td class="px-md py-4 text-body-sm font-code text-slate-600">2023-11-24 14:22:10</td>
+<td class="px-md py-4">
+<div class="flex items-center">
+<span class="material-symbols-outlined text-[18px] mr-2 text-slate-400" data-icon="cloud">cloud</span>
+<span class="text-body-sm font-medium">AWS-Prod-S3-Bucket-01</span>
+</div>
+</td>
+<td class="px-md py-4">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-error-container text-error">Critical</span>
+</td>
+<td class="px-md py-4 flex items-center text-body-sm text-slate-600">
+<span class="w-1.5 h-1.5 bg-green-500 rounded-full mr-2"></span> Resolved
+                                    </td>
+</tr>
+<tr class="hover:bg-slate-50/50 transition-colors">
+<td class="px-md py-4 text-body-sm font-code text-slate-600">2023-11-24 14:18:45</td>
+<td class="px-md py-4">
+<div class="flex items-center">
+<span class="material-symbols-outlined text-[18px] mr-2 text-slate-400" data-icon="database">database</span>
+<span class="text-body-sm font-medium">Azure-Prod-DB-Server</span>
+</div>
+</td>
+<td class="px-md py-4">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-tertiary-fixed text-tertiary">High</span>
+</td>
+<td class="px-md py-4 flex items-center text-body-sm text-slate-600">
+<span class="w-1.5 h-1.5 bg-yellow-500 rounded-full mr-2"></span> Investigating
+                                    </td>
+</tr>
+<tr class="hover:bg-slate-50/50 transition-colors">
+<td class="px-md py-4 text-body-sm font-code text-slate-600">2023-11-24 14:15:32</td>
+<td class="px-md py-4">
+<div class="flex items-center">
+<span class="material-symbols-outlined text-[18px] mr-2 text-slate-400" data-icon="key">key</span>
+<span class="text-body-sm font-medium">IAM-User-Access-Key-Leak</span>
+</div>
+</td>
+<td class="px-md py-4">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-error-container text-error">Critical</span>
+</td>
+<td class="px-md py-4 flex items-center text-body-sm text-slate-600">
+<span class="w-1.5 h-1.5 bg-blue-500 rounded-full mr-2"></span> Escalated
+                                    </td>
+</tr>
+<tr class="hover:bg-slate-50/50 transition-colors">
+<td class="px-md py-4 text-body-sm font-code text-slate-600">2023-11-24 14:02:01</td>
+<td class="px-md py-4">
+<div class="flex items-center">
+<span class="material-symbols-outlined text-[18px] mr-2 text-slate-400" data-icon="lan">lan</span>
+<span class="text-body-sm font-medium">Internal-VPC-Unusual-Traffic</span>
+</div>
+</td>
+<td class="px-md py-4">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-secondary-container text-on-secondary-container">Medium</span>
+</td>
+<td class="px-md py-4 flex items-center text-body-sm text-slate-600">
+<span class="w-1.5 h-1.5 bg-green-500 rounded-full mr-2"></span> Resolved
+                                    </td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Service Health Panel -->
+<div class="lg:col-span-4 bg-white rounded-lg border border-slate-200 shadow-[0px_1px_3px_rgba(0,0,0,0.05)]">
+<div class="p-md border-b border-slate-100 flex justify-between items-center">
+<h3 class="text-h3 font-h3 text-on-surface">Service Health</h3>
+<span class="text-[11px] font-bold px-1.5 py-0.5 bg-green-50 text-green-700 rounded border border-green-200">SYSTEMS UP</span>
+</div>
+<div class="p-md space-y-4">
+<div class="flex items-center justify-between p-3 bg-slate-50 rounded-lg">
+<div class="flex items-center">
+<span class="material-symbols-outlined text-primary mr-3" data-icon="dns">dns</span>
+<span class="text-body-sm font-medium">EC2 Instances</span>
+</div>
+<span class="flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-green-100 text-green-700">
+                                Healthy
+                            </span>
+</div>
+<div class="flex items-center justify-between p-3 bg-slate-50 rounded-lg">
+<div class="flex items-center">
+<span class="material-symbols-outlined text-primary mr-3" data-icon="settings_input_component">settings_input_component</span>
+<span class="text-body-sm font-medium">Systems Manager</span>
+</div>
+<span class="flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-green-100 text-green-700">
+                                Healthy
+                            </span>
+</div>
+<div class="flex items-center justify-between p-3 bg-slate-50 rounded-lg border border-orange-200/50">
+<div class="flex items-center">
+<span class="material-symbols-outlined text-primary mr-3" data-icon="storage">storage</span>
+<span class="text-body-sm font-medium">RDS Clusters</span>
+</div>
+<span class="flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-100 text-orange-700">
+                                2 Issues
+                            </span>
+</div>
+<div class="flex items-center justify-between p-3 bg-slate-50 rounded-lg">
+<div class="flex items-center">
+<span class="material-symbols-outlined text-primary mr-3" data-icon="security">security</span>
+<span class="text-body-sm font-medium">Security Hub</span>
+</div>
+<span class="flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-green-100 text-green-700">
+                                Healthy
+                            </span>
+</div>
+<div class="flex items-center justify-between p-3 bg-slate-50 rounded-lg border border-error/10">
+<div class="flex items-center">
+<span class="material-symbols-outlined text-primary mr-3" data-icon="router">router</span>
+<span class="text-body-sm font-medium">VPC Connectivity</span>
+</div>
+<span class="flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-error-container text-error">
+                                Outage
+                            </span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

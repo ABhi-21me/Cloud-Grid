@@ -1,5 +1,6 @@
 import express from 'express';
 import jwt from 'jsonwebtoken';
+import crypto from 'crypto';
 import User from '../models/User.js';
 import authMiddleware from '../middleware/auth.js';
 
@@ -104,9 +105,8 @@ router.get('/settings', authMiddleware, async (req, res) => {
 // ── POST /api/auth/settings ───────────────────────────────────
 router.post('/settings', authMiddleware, async (req, res) => {
   try {
-    const user = await User.findByPk(req.user.id);
-    const newSettings = { ...(user.settings || {}), ...req.body };
-    user.settings = newSettings;
+    user.settings = { ...(user.settings || {}), ...req.body };
+    user.changed('settings', true);
     await user.save();
 
     // If snsTopicArn is being updated, sync it to the active AWS Credential
@@ -123,6 +123,125 @@ router.post('/settings', authMiddleware, async (req, res) => {
     res.json({ message: 'Settings updated', settings: user.settings });
   } catch (err) {
     console.error('Settings update error:', err);
+    res.status(500).json({ error: 'Server error.' });
+  }
+});
+
+// ── POST /api/auth/sns-topics — Add a labeled SNS topic ──────
+router.post('/sns-topics', authMiddleware, async (req, res) => {
+  try {
+    const { label, arn } = req.body;
+    if (!label || !arn) return res.status(400).json({ error: 'Both a label and an ARN are required.' });
+
+    const user = await User.findByPk(req.user.id);
+    const settings = user.settings || {};
+    const topics = settings.snsTopics || [];
+
+    if (topics.some(t => t.arn === arn)) {
+      return res.status(400).json({ error: 'This SNS Topic ARN is already saved.' });
+    }
+
+    const newTopic = {
+      id: crypto.randomUUID(),
+      label,
+      arn,
+      region: arn.split(':')[3] || 'unknown',
+      addedAt: new Date().toISOString(),
+    };
+
+    settings.snsTopics = [...topics, newTopic];
+    // Make the first added topic the active one automatically
+    if (!settings.snsTopicArn) settings.snsTopicArn = arn;
+    
+    user.settings = settings;
+    user.changed('settings', true);
+    await user.save();
+
+    // Sync active ARN to the default credential
+    try {
+      const AwsCredential = (await import('../models/AwsCredential.js')).default;
+      const cred = await AwsCredential.findOne({ where: { userId: req.user.id, isDefault: true } });
+      if (cred && !cred.snsTopicArn) {
+        cred.snsTopicArn = arn;
+        cred.snsEnabled = true;
+        await cred.save();
+      }
+    } catch (_) {}
+
+    res.status(201).json({ topic: newTopic, settings: user.settings });
+  } catch (err) {
+    console.error('Add SNS topic error:', err);
+    res.status(500).json({ error: 'Server error.' });
+  }
+});
+
+// ── DELETE /api/auth/sns-topics/:id — Delete a topic ────────
+router.delete('/sns-topics/:id', authMiddleware, async (req, res) => {
+  try {
+    const user = await User.findByPk(req.user.id);
+    const settings = user.settings || {};
+    const topics = settings.snsTopics || [];
+
+    const toDelete = topics.find(t => t.id === req.params.id);
+    if (!toDelete) return res.status(404).json({ error: 'Topic not found.' });
+
+    const filtered = topics.filter(t => t.id !== req.params.id);
+    settings.snsTopics = filtered;
+
+    // If the deleted topic was the active one, switch to the next available
+    if (settings.snsTopicArn === toDelete.arn) {
+      settings.snsTopicArn = filtered[0]?.arn || null;
+      // Sync to credential
+      try {
+        const AwsCredential = (await import('../models/AwsCredential.js')).default;
+        const cred = await AwsCredential.findOne({ where: { userId: req.user.id, isDefault: true } });
+        if (cred) {
+          cred.snsTopicArn = settings.snsTopicArn || null;
+          cred.snsEnabled = !!settings.snsTopicArn;
+          await cred.save();
+        }
+      } catch (_) {}
+    }
+
+    user.settings = settings;
+    user.changed('settings', true);
+    await user.save();
+
+    res.json({ message: 'Topic deleted.', settings: user.settings });
+  } catch (err) {
+    console.error('Delete SNS topic error:', err);
+    res.status(500).json({ error: 'Server error.' });
+  }
+});
+
+// ── PATCH /api/auth/sns-topics/:id/activate — Set active topic
+router.patch('/sns-topics/:id/activate', authMiddleware, async (req, res) => {
+  try {
+    const user = await User.findByPk(req.user.id);
+    const settings = user.settings || {};
+    const topics = settings.snsTopics || [];
+
+    const topic = topics.find(t => t.id === req.params.id);
+    if (!topic) return res.status(404).json({ error: 'Topic not found.' });
+
+    settings.snsTopicArn = topic.arn;
+    user.settings = settings;
+    user.changed('settings', true);
+    await user.save();
+
+    // Sync to credential
+    try {
+      const AwsCredential = (await import('../models/AwsCredential.js')).default;
+      const cred = await AwsCredential.findOne({ where: { userId: req.user.id, isDefault: true } });
+      if (cred) {
+        cred.snsTopicArn = topic.arn;
+        cred.snsEnabled = true;
+        await cred.save();
+      }
+    } catch (_) {}
+
+    res.json({ message: `"${topic.label}" is now the active SNS topic.`, settings: user.settings });
+  } catch (err) {
     res.status(500).json({ error: 'Server error.' });
   }
 });

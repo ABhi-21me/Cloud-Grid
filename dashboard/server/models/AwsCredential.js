@@ -42,6 +42,11 @@ const AwsCredential = sequelize.define('AwsCredential', {
     type: DataTypes.BOOLEAN,
     defaultValue: false,
   },
+  notificationFilters: {
+    type: DataTypes.STRING(255),
+    defaultValue: 'CRITICAL,HIGH', // Default to noisy alerts
+    allowNull: true,
+  },
 }, {
   tableName: 'aws_credentials',
   timestamps: true,

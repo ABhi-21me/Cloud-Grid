@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>S3 Storage Audit - CloudSecurity</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#bbc7db",
+                        "on-tertiary-fixed": "#171c23",
+                        "on-secondary-fixed-variant": "#3c4858",
+                        "on-primary-container": "#653a00",
+                        "surface-container-low": "#f2f3f7",
+                        "outline": "#887361",
+                        "on-surface": "#191c1f",
+                        "outline-variant": "#dbc2ad",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed-dim": "#c2c7d0",
+                        "on-surface-variant": "#554434",
+                        "surface-container": "#edeef2",
+                        "surface": "#f8f9fd",
+                        "tertiary": "#5a5f67",
+                        "surface-container-highest": "#e1e2e6",
+                        "inverse-primary": "#ffb86f",
+                        "secondary": "#535f70",
+                        "on-background": "#191c1f",
+                        "primary": "#8a5100",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed": "#d7e3f7",
+                        "tertiary-container": "#adb1bb",
+                        "surface-tint": "#8a5100",
+                        "on-error-container": "#93000a",
+                        "primary-fixed-dim": "#ffb86f",
+                        "inverse-surface": "#2e3134",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed": "#101c2b",
+                        "on-primary-fixed": "#2c1600",
+                        "primary-container": "#ff9900",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-container": "#576474",
+                        "on-error": "#ffffff",
+                        "primary-fixed": "#ffdcbd",
+                        "inverse-on-surface": "#eff1f5",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed-variant": "#42474f",
+                        "on-primary-fixed-variant": "#693c00",
+                        "surface-bright": "#f8f9fd",
+                        "surface-variant": "#e1e2e6",
+                        "surface-dim": "#d9dade",
+                        "surface-container-high": "#e7e8ec",
+                        "secondary-container": "#d4e1f5",
+                        "on-tertiary-container": "#3f444c",
+                        "background": "#f8f9fd",
+                        "tertiary-fixed": "#dee2ec"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "md": "16px",
+                        "sidebar-width": "240px",
+                        "lg": "24px",
+                        "sm": "8px",
+                        "xs": "4px",
+                        "gutter": "20px",
+                        "xl": "32px",
+                        "topbar-height": "50px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "code": ["monospace"],
+                        "h1": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "h2": ["Inter"],
+                        "body-md": ["Inter"],
+                        "h3": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                        "code": ["13px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "h1": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "700"}],
+                        "body-sm": ["12px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "h2": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "h3": ["18px", {"lineHeight": "24px", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: #f2f3f7; }
+        .aws-table-row:hover { background-color: #fafafa; }
+    </style>
+</head>
+<body class="text-on-surface">
+<!-- TopNavBar Shell -->
+<header class="fixed top-0 w-full h-[50px] z-[100] bg-[#232f3e] flex items-center justify-between px-4">
+<div class="flex items-center gap-6">
+<span class="text-lg font-black text-white hover:text-white/90 cursor-pointer">CloudSecurity</span>
+<nav class="hidden md:flex gap-4">
+<a class="font-['Inter'] text-xs font-bold uppercase tracking-wider text-white border-b-2 border-[#ff9900] pb-1" href="#">Services</a>
+<a class="font-['Inter'] text-xs font-bold uppercase tracking-wider text-white/80 hover:text-white transition-colors" href="#">Resource Groups</a>
+</nav>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-white/80 cursor-pointer hover:bg-white/10 p-1 rounded">notifications</span>
+<span class="material-symbols-outlined text-white/80 cursor-pointer hover:bg-white/10 p-1 rounded">settings</span>
+<span class="material-symbols-outlined text-white/80 cursor-pointer hover:bg-white/10 p-1 rounded">help</span>
+<span class="material-symbols-outlined text-[#ff9900] cursor-pointer hover:bg-white/10 p-1 rounded">account_circle</span>
+</div>
+</header>
+<!-- SideNavBar Shell -->
+<aside class="fixed left-0 top-[50px] w-60 h-[calc(100vh-50px)] bg-white border-r border-[#eaeded] flex flex-col pt-4 overflow-y-auto">
+<div class="px-4 mb-6">
+<div class="flex items-center gap-3 mb-1">
+<div class="w-8 h-8 bg-[#ff9900]/10 flex items-center justify-center rounded">
+<span class="material-symbols-outlined text-[#ff9900]" data-weight="fill">security</span>
+</div>
+<div>
+<h2 class="text-sm font-bold text-[#232f3e]">Security Hub</h2>
+<p class="text-[10px] text-secondary">Global Dashboard</p>
+</div>
+</div>
+</div>
+<nav class="flex flex-col">
+<a class="flex items-center gap-3 px-4 py-2 text-[#545b64] hover:bg-[#f2f3f7] transition-colors border-l-4 border-transparent" href="#">
+<span class="material-symbols-outlined text-sm">dashboard</span>
+<span class="font-['Inter'] text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 bg-[#f2f3f7] text-[#ff9900] border-l-4 border-[#ff9900] font-bold px-4 py-2" href="#">
+<span class="material-symbols-outlined text-sm">history_edu</span>
+<span class="font-['Inter'] text-sm font-medium">Audit Logs</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-[#545b64] hover:bg-[#f2f3f7] transition-colors border-l-4 border-transparent" href="#">
+<span class="material-symbols-outlined text-sm">verified_user</span>
+<span class="font-['Inter'] text-sm font-medium">Compliance</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-[#545b64] hover:bg-[#f2f3f7] transition-colors border-l-4 border-transparent" href="#">
+<span class="material-symbols-outlined text-sm">admin_panel_settings</span>
+<span class="font-['Inter'] text-sm font-medium">IAM</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-[#545b64] hover:bg-[#f2f3f7] transition-colors border-l-4 border-transparent" href="#">
+<span class="material-symbols-outlined text-sm">security</span>
+<span class="font-['Inter'] text-sm font-medium">Vulnerabilities</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-60 pt-[50px] p-lg">
+<div class="max-w-[1600px] mx-auto space-y-gutter">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-md">
+<div>
+<h1 class="font-h1 text-h1 text-on-surface">S3 Storage Audit</h1>
+<p class="text-body-sm text-secondary">Review and manage security configurations for Amazon S3 buckets.</p>
+</div>
+<div class="flex items-center gap-sm">
+<button class="bg-surface-container-lowest border border-[#eaeded] px-4 py-2 text-label-sm font-label-sm flex items-center gap-2 hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-sm">refresh</span> Refresh
+                    </button>
+<button class="bg-surface-container-lowest border border-[#eaeded] px-4 py-2 text-label-sm font-label-sm flex items-center gap-2 hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-sm">download</span> Export Report
+                    </button>
+<button class="bg-[#ff9900] text-on-primary-fixed border border-[#ff9900] px-4 py-2 text-label-sm font-label-sm font-bold flex items-center gap-2 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-sm">add</span> Create New Audit Policy
+                    </button>
+</div>
+</div>
+<!-- Summary Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<div class="bg-surface-container-lowest border border-[#eaeded] p-md">
+<p class="text-label-sm text-secondary flex items-center gap-2">Total Buckets <span class="material-symbols-outlined text-xs">info</span></p>
+<div class="flex items-baseline gap-2 mt-xs">
+<span class="text-[28px] font-bold">128</span>
+<span class="text-xs text-[#007d35] font-semibold">+2 today</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-[#eaeded] p-md border-l-4 border-error">
+<p class="text-label-sm text-secondary flex items-center gap-2">Publicly Accessible <span class="material-symbols-outlined text-xs">warning</span></p>
+<div class="flex items-baseline gap-2 mt-xs">
+<span class="text-[28px] font-bold text-error">4</span>
+<span class="bg-error-container text-on-error-container text-[10px] px-2 py-0.5 font-bold rounded">CRITICAL</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-[#eaeded] p-md">
+<p class="text-label-sm text-secondary">Encryption Coverage</p>
+<div class="flex items-baseline gap-2 mt-xs">
+<span class="text-[28px] font-bold">96.8%</span>
+<div class="flex-1 h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-[#007d35]" style="width: 96.8%"></div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-[#eaeded] p-md">
+<p class="text-label-sm text-secondary">Audit Score</p>
+<div class="flex items-baseline gap-2 mt-xs">
+<span class="text-[28px] font-black text-primary">A-</span>
+<span class="text-xs text-secondary font-medium">92/100</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col lg:flex-row gap-gutter">
+<!-- Main Table Section -->
+<div class="flex-1 bg-surface-container-lowest border border-[#eaeded] overflow-hidden">
+<div class="px-md py-sm border-b border-[#eaeded] bg-surface-bright flex items-center justify-between">
+<div class="flex items-center gap-md">
+<h3 class="text-label-md font-label-md">Bucket Audit Log</h3>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-2 top-1/2 -translate-y-1/2 text-sm text-secondary">search</span>
+<input class="pl-8 py-1.5 bg-surface text-body-sm border border-[#aab7b8] focus:border-[#ff9900] focus:ring-1 focus:ring-[#ff9900] w-64 outline-none" placeholder="Filter buckets..." type="text"/>
+</div>
+</div>
+<span class="text-xs text-secondary">Showing 128 results</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-surface-container-low text-label-sm border-b border-[#eaeded]">
+<th class="px-md py-3 font-semibold">Bucket Name</th>
+<th class="px-md py-3 font-semibold">Risk Posture</th>
+<th class="px-md py-3 font-semibold">Public Access</th>
+<th class="px-md py-3 font-semibold">Encryption</th>
+<th class="px-md py-3 font-semibold">Objects / Size</th>
+<th class="px-md py-3 font-semibold">Actions</th>
+</tr>
+</thead>
+<tbody class="text-body-sm">
+<tr class="aws-table-row border-b border-[#eaeded] group">
+<td class="px-md py-3">
+<div class="font-bold text-on-surface">assets-production-v2</div>
+<div class="text-[10px] text-secondary font-code">arn:aws:s3:::assets-prod-v2</div>
+</td>
+<td class="px-md py-3">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-error"></span>
+<span class="font-medium text-error">High</span>
+</div>
+</td>
+<td class="px-md py-3">
+<span class="bg-error-container text-on-error-container text-[10px] px-2 py-0.5 font-bold border border-error/20">PUBLIC</span>
+</td>
+<td class="px-md py-3">
+<span class="bg-surface-container text-on-surface-variant text-[10px] px-2 py-0.5 font-bold border border-[#eaeded]">AES-256</span>
+</td>
+<td class="px-md py-3 text-secondary">
+                                        1.4M / 4.2 TB
+                                    </td>
+<td class="px-md py-3">
+<button class="text-primary hover:underline font-semibold">Fix Issues</button>
+</td>
+</tr>
+<tr class="aws-table-row border-b border-[#eaeded] bg-surface-container-low/30">
+<td class="px-md py-3">
+<div class="font-bold text-on-surface">internal-logging-us-east-1</div>
+<div class="text-[10px] text-secondary font-code">arn:aws:s3:::internal-logging-01</div>
+</td>
+<td class="px-md py-3">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-[#007d35]"></span>
+<span class="font-medium text-[#007d35]">Low</span>
+</div>
+</td>
+<td class="px-md py-3">
+<span class="bg-surface-container text-on-surface-variant text-[10px] px-2 py-0.5 font-bold border border-[#eaeded]">PRIVATE</span>
+</td>
+<td class="px-md py-3">
+<span class="bg-surface-container text-on-surface-variant text-[10px] px-2 py-0.5 font-bold border border-[#eaeded]">KMS-CMK</span>
+</td>
+<td class="px-md py-3 text-secondary">
+                                        852K / 128 GB
+                                    </td>
+<td class="px-md py-3">
+<button class="text-secondary hover:underline font-semibold">View Details</button>
+</td>
+</tr>
+<tr class="aws-table-row border-b border-[#eaeded]">
+<td class="px-md py-3">
+<div class="font-bold text-on-surface">archive-glacier-tier-legacy</div>
+<div class="text-[10px] text-secondary font-code">arn:aws:s3:::archive-glacier-04</div>
+</td>
+<td class="px-md py-3">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-[#ff9900]"></span>
+<span class="font-medium text-[#ff9900]">Medium</span>
+</div>
+</td>
+<td class="px-md py-3">
+<span class="bg-surface-container text-on-surface-variant text-[10px] px-2 py-0.5 font-bold border border-[#eaeded]">PRIVATE</span>
+</td>
+<td class="px-md py-3">
+<span class="bg-error-container text-on-error-container text-[10px] px-2 py-0.5 font-bold border border-error/20">NONE</span>
+</td>
+<td class="px-md py-3 text-secondary">
+                                        12.1M / 84 TB
+                                    </td>
+<td class="px-md py-3">
+<button class="text-secondary hover:underline font-semibold">View Details</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Side Panel (Right) -->
+<aside class="w-full lg:w-80 space-y-gutter">
+<div class="bg-surface-container-lowest border border-[#eaeded] p-md">
+<div class="flex items-center justify-between mb-md">
+<h3 class="text-label-md font-label-md uppercase text-secondary tracking-widest">Selected Bucket Summary</h3>
+<span class="material-symbols-outlined text-secondary text-sm">open_in_new</span>
+</div>
+<div class="space-y-md">
+<div>
+<p class="text-label-sm text-secondary mb-1">Compliance Status</p>
+<div class="p-2 bg-error-container/20 border border-error/10 flex items-center gap-2">
+<span class="material-symbols-outlined text-error text-lg">cancel</span>
+<span class="text-body-sm font-bold text-error">Non-Compliant</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-2 border border-[#eaeded]">
+<div>
+<p class="text-label-sm font-bold">Intelligent Tiering</p>
+<p class="text-[10px] text-secondary">Lifecycle Optimization</p>
+</div>
+<span class="bg-[#007d35] w-2 h-2 rounded-full"></span>
+</div>
+<div class="pt-2 space-y-sm">
+<button class="w-full bg-surface-container-lowest border border-[#eaeded] text-label-sm font-label-sm py-2 hover:bg-surface-container-low transition-colors">
+                                    Configure Macie Audit
+                                </button>
+<button class="w-full bg-surface-container-lowest border border-[#eaeded] text-label-sm font-label-sm py-2 hover:bg-surface-container-low transition-colors">
+                                    View Logs in CloudWatch
+                                </button>
+</div>
+</div>
+</div>
+<!-- Small Illustration Card -->
+<div class="bg-[#232f3e] text-white p-md relative overflow-hidden">
+<div class="relative z-10">
+<h4 class="text-label-md font-bold mb-1">Storage Optimization</h4>
+<p class="text-[11px] text-white/70 mb-3">Reduce costs by moving infrequently accessed objects to Glacier.</p>
+<a class="text-[11px] font-bold text-[#ff9900] hover:underline" href="#">Learn more →</a>
+</div>
+<img alt="Server data center" class="absolute top-0 right-0 h-full w-1/2 object-cover opacity-20 mask-linear-left" data-alt="Digital representation of cloud storage with glowing blue nodes and server racks in a dark environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDE_NN2Lb_xz_Z9GhnqxEWGlfQ4JBl8f3cTVgnrcmWxyk_rVaWFeQqLp1Bx6-L0ChFt79LNRycOd41Ar4q3rm3gCwOqf6N5SzqvBFIvsD9oEYLI5rCTbOQ5zLV0POANw1XYMHRI4jlGM0K4jAE5KVSsnRHm4LgRQ2Kv6xKN2QK0VUFRlLvUDlUN2iZIPPRM5VdlXAWqKNhiQ_-6A9b_D3z69BwLtABtHkA3ofY0zggxJufRJsvJRrLn_NpirLMwWIsM-aRs3qnzdPc"/>
+</div>
+</aside>
+</div>
+<!-- Bottom Recommendations -->
+<div class="bg-surface-container-lowest border border-[#eaeded] p-md">
+<div class="flex items-center gap-2 mb-md">
+<span class="material-symbols-outlined text-primary">lightbulb</span>
+<h3 class="text-h3 font-h3">Security Recommendations</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="flex gap-md p-md bg-[#fff9f0] border-l-4 border-primary">
+<span class="material-symbols-outlined text-primary" data-weight="fill">warning</span>
+<div>
+<p class="text-label-sm font-bold text-on-primary-fixed">Block Public Access</p>
+<p class="text-body-sm text-secondary mt-1">4 buckets have policies allowing global read access. It is highly recommended to enable 'Block Public Access' at the account level.</p>
+</div>
+</div>
+<div class="flex gap-md p-md bg-error-container/10 border-l-4 border-error">
+<span class="material-symbols-outlined text-error" data-weight="fill">security</span>
+<div>
+<p class="text-label-sm font-bold text-error">Unencrypted Data Detected</p>
+<p class="text-body-sm text-secondary mt-1">The bucket 'archive-glacier-tier-legacy' contains 12M objects stored without server-side encryption. Enable Default Encryption immediately.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Contextual FAB (Only for main task) -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-[#ff9900] text-on-primary-fixed rounded-full shadow-lg flex items-center justify-center hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-2xl" data-weight="fill">chat_bubble</span>
+</button>
+</body></html>

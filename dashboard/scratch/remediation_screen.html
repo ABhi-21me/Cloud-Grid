@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+            font-size: 18px;
+            vertical-align: middle;
+        }
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+<title>CloudGrid | Remediation History</title>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-tint": "#8a5100",
+                      "surface-bright": "#f8f9fd",
+                      "on-primary": "#ffffff",
+                      "on-secondary-fixed": "#101c2b",
+                      "on-secondary-container": "#576474",
+                      "on-primary-fixed-variant": "#693c00",
+                      "on-surface": "#191c1f",
+                      "outline": "#887361",
+                      "secondary-fixed-dim": "#bbc7db",
+                      "on-tertiary-fixed": "#171c23",
+                      "tertiary": "#5a5f67",
+                      "background": "#f8f9fd",
+                      "on-primary-container": "#653a00",
+                      "primary": "#8a5100",
+                      "on-surface-variant": "#554434",
+                      "secondary": "#535f70",
+                      "secondary-container": "#d4e1f5",
+                      "error": "#ba1a1a",
+                      "surface-container-highest": "#e1e2e6",
+                      "on-background": "#191c1f",
+                      "on-primary-fixed": "#2c1600",
+                      "on-tertiary-fixed-variant": "#42474f",
+                      "on-error": "#ffffff",
+                      "surface-container-low": "#f2f3f7",
+                      "primary-container": "#ff9900",
+                      "on-error-container": "#93000a",
+                      "surface": "#f8f9fd",
+                      "primary-fixed-dim": "#ffb86f",
+                      "inverse-primary": "#ffb86f",
+                      "surface-container-high": "#e7e8ec",
+                      "error-container": "#ffdad6",
+                      "outline-variant": "#dbc2ad",
+                      "secondary-fixed": "#d7e3f7",
+                      "surface-variant": "#e1e2e6",
+                      "primary-fixed": "#ffdcbd",
+                      "on-secondary": "#ffffff",
+                      "tertiary-container": "#adb1bb",
+                      "tertiary-fixed": "#dee2ec",
+                      "on-tertiary": "#ffffff",
+                      "surface-container": "#edeef2",
+                      "on-secondary-fixed-variant": "#3c4858",
+                      "tertiary-fixed-dim": "#c2c7d0",
+                      "surface-container-lowest": "#ffffff",
+                      "on-tertiary-container": "#3f444c",
+                      "inverse-on-surface": "#eff1f5",
+                      "surface-dim": "#d9dade",
+                      "inverse-surface": "#2e3134"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "sidebar-width": "240px",
+                      "xs": "4px",
+                      "base": "4px",
+                      "sm": "8px",
+                      "topbar-height": "50px",
+                      "lg": "24px",
+                      "gutter": "20px",
+                      "xl": "32px",
+                      "md": "16px"
+              },
+              "fontFamily": {
+                      "h3": ["Inter"],
+                      "body-sm": ["Inter"],
+                      "h2": ["Inter"],
+                      "body-md": ["Inter"],
+                      "code": ["monospace"],
+                      "label-md": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "h1": ["Inter"]
+              },
+              "fontSize": {
+                      "h3": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                      "body-sm": ["12px", {"lineHeight": "18px", "fontWeight": "400"}],
+                      "h2": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "code": ["13px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "700"}],
+                      "h1": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface antialiased">
+<!-- TopNavBar -->
+<nav class="flex justify-between items-center w-full px-4 fixed top-0 z-50 bg-slate-900 dark:bg-black font-['Inter'] text-sm antialiased docked full-width top-0 h-[50px] border-b border-slate-700 dark:border-slate-800 flat no shadows">
+<div class="flex items-center gap-md">
+<span class="text-lg font-black text-white tracking-tight">CloudGrid</span>
+<div class="flex gap-md ml-lg">
+<a class="text-slate-300 hover:text-white transition-colors cursor-pointer active:opacity-80">Services</a>
+<a class="text-slate-300 hover:text-white transition-colors cursor-pointer active:opacity-80">Resource Groups</a>
+</div>
+</div>
+<div class="flex-1 max-w-xl mx-xl">
+<div class="relative flex items-center bg-slate-800 rounded px-sm py-xs">
+<span class="material-symbols-outlined text-slate-400 mr-xs">search</span>
+<input class="bg-transparent border-none text-white text-body-sm w-full focus:ring-0 placeholder-slate-400" placeholder="Search resources, services, and docs" type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="flex items-center gap-sm text-slate-300 hover:text-white cursor-pointer px-sm">
+<span class="text-xs">Region</span>
+<span class="font-bold text-white">US East (N. Virginia)</span>
+<span class="material-symbols-outlined">expand_more</span>
+</div>
+<div class="flex items-center gap-sm px-sm">
+<span class="material-symbols-outlined text-slate-300 hover:text-white cursor-pointer">notifications</span>
+<span class="material-symbols-outlined text-slate-300 hover:text-white cursor-pointer">help</span>
+<span class="material-symbols-outlined text-slate-300 hover:text-white cursor-pointer">settings</span>
+</div>
+<div class="h-6 w-6 rounded-full bg-slate-600 flex items-center justify-center cursor-pointer ml-sm">
+<span class="material-symbols-outlined text-white text-[16px]">person</span>
+</div>
+</div>
+</nav>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-[50px] bottom-0 flex flex-col pt-4 bg-slate-50 dark:bg-slate-950 docked h-full w-[240px] left-0 border-r border-slate-200 dark:border-slate-800 flat no shadows font-['Inter'] text-[13px] font-medium transition-all duration-150 ease-in-out">
+<div class="px-lg pb-md">
+<div class="text-on-surface font-bold text-label-md">Monitoring</div>
+<div class="text-on-secondary-container text-xs">Infrastructure Security</div>
+</div>
+<div class="flex-1">
+<nav class="space-y-xs">
+<a class="flex items-center gap-sm px-lg py-sm text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 cursor-pointer">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-sm px-lg py-sm text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 cursor-pointer">
+<span class="material-symbols-outlined">security</span>
+<span>Security Hub</span>
+</a>
+<a class="flex items-center gap-sm px-lg py-sm text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 cursor-pointer">
+<span class="material-symbols-outlined">bolt</span>
+<span>Automation</span>
+</a>
+<a class="flex items-center gap-sm px-lg py-sm bg-white dark:bg-slate-900 border-l-4 border-orange-500 text-orange-600 dark:text-orange-400 font-bold cursor-pointer">
+<span class="material-symbols-outlined">warning</span>
+<span>Incidents</span>
+</a>
+<a class="flex items-center gap-sm px-lg py-sm text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 cursor-pointer">
+<span class="material-symbols-outlined">group</span>
+<span>Users</span>
+</a>
+<a class="flex items-center gap-sm px-lg py-sm text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 cursor-pointer">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+</div>
+<div class="mt-auto px-lg py-md border-t border-slate-200 dark:border-slate-800">
+<button class="w-full bg-primary-container text-on-primary-fixed px-sm py-sm rounded-lg font-bold text-[13px] hover:opacity-90 active:opacity-80 transition-opacity mb-md">
+                Launch Instance
+            </button>
+<div class="space-y-xs">
+<a class="flex items-center gap-sm py-xs text-slate-600 hover:text-slate-900 cursor-pointer">
+<span class="material-symbols-outlined">contact_support</span>
+<span>Support</span>
+</a>
+<a class="flex items-center gap-sm py-xs text-slate-600 hover:text-slate-900 cursor-pointer">
+<span class="material-symbols-outlined">description</span>
+<span>Documentation</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="ml-[240px] mt-[50px] mb-[40px] p-lg">
+<header class="mb-lg">
+<nav class="flex items-center text-body-sm text-on-secondary-container mb-sm">
+<span>Incidents</span>
+<span class="material-symbols-outlined mx-xs text-[14px]">chevron_right</span>
+<span class="text-on-surface">Remediation History</span>
+</nav>
+<div class="flex justify-between items-end">
+<div>
+<h1 class="font-h1 text-h1 text-on-surface">Remediation History</h1>
+<p class="text-body-md text-on-secondary-container mt-xs">Audit logs of all automated and manual security remediation actions across your infrastructure.</p>
+</div>
+<div class="flex gap-sm">
+<button class="bg-surface-container-lowest border border-outline-variant px-md py-sm text-label-sm hover:bg-surface-container transition-colors">
+                        Export Logs
+                    </button>
+<button class="bg-primary-container text-on-primary-fixed px-md py-sm text-label-sm font-bold rounded shadow-sm hover:opacity-90">
+                        Create Manual Fix
+                    </button>
+</div>
+</div>
+</header>
+<!-- Stats Overview Cards -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter mb-lg">
+<div class="bg-surface-container-lowest border border-surface-container-highest p-md shadow-sm">
+<div class="text-label-sm text-on-secondary-container uppercase tracking-wider">Total Remediation</div>
+<div class="text-h2 font-h2 text-on-surface mt-xs">1,284</div>
+<div class="text-body-sm text-green-600 mt-xs flex items-center">
+<span class="material-symbols-outlined text-[14px] mr-1">trending_up</span> 12% from last week
+                </div>
+</div>
+<div class="bg-surface-container-lowest border border-surface-container-highest p-md shadow-sm">
+<div class="text-label-sm text-on-secondary-container uppercase tracking-wider">Success Rate</div>
+<div class="text-h2 font-h2 text-on-surface mt-xs">98.2%</div>
+<div class="bg-surface-container-high h-1.5 w-full mt-sm rounded-full overflow-hidden">
+<div class="bg-green-600 h-full w-[98%]"></div>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-surface-container-highest p-md shadow-sm">
+<div class="text-label-sm text-on-secondary-container uppercase tracking-wider">Failed Actions</div>
+<div class="text-h2 font-h2 text-error mt-xs">24</div>
+<div class="text-body-sm text-error mt-xs">Action required on 8 critical nodes</div>
+</div>
+<div class="bg-surface-container-lowest border border-surface-container-highest p-md shadow-sm">
+<div class="text-label-sm text-on-secondary-container uppercase tracking-wider">Avg. Time to Fix</div>
+<div class="text-h2 font-h2 text-on-surface mt-xs">4.2s</div>
+<div class="text-body-sm text-on-secondary-container mt-xs">Automated via CloudGrid Bot</div>
+</div>
+</div>
+<!-- Remediation Data Table -->
+<div class="bg-surface-container-lowest border border-surface-container-highest shadow-sm overflow-hidden">
+<!-- Table Controls -->
+<div class="flex items-center justify-between p-md border-b border-surface-container-highest">
+<div class="flex items-center gap-md">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-secondary-container">search</span>
+<input class="pl-xl pr-md py-sm border-outline-variant text-body-sm w-72 focus:ring-primary-container" placeholder="Filter by Resource ID or Action" type="text"/>
+</div>
+<button class="flex items-center gap-xs px-md py-sm border border-outline-variant text-label-sm hover:bg-surface-container">
+<span class="material-symbols-outlined">filter_list</span>
+                        Add filter
+                    </button>
+</div>
+<div class="flex items-center gap-sm">
+<span class="text-body-sm text-on-secondary-container">1-50 of 1,284 resources</span>
+<div class="flex border border-outline-variant rounded">
+<button class="p-1 hover:bg-surface-container border-r border-outline-variant disabled:opacity-30"><span class="material-symbols-outlined">chevron_left</span></button>
+<button class="p-1 hover:bg-surface-container"><span class="material-symbols-outlined">chevron_right</span></button>
+</div>
+</div>
+</div>
+<!-- Table Header -->
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container text-on-secondary-container font-label-sm text-label-sm uppercase tracking-wider">
+<tr>
+<th class="px-md py-sm w-12 border-b border-surface-container-highest">
+<input class="rounded-sm text-primary-container focus:ring-primary-container" type="checkbox"/>
+</th>
+<th class="px-md py-sm border-b border-surface-container-highest cursor-pointer hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-xs">Status <span class="material-symbols-outlined text-[14px]">arrow_downward</span></div>
+</th>
+<th class="px-md py-sm border-b border-surface-container-highest">Resource ID</th>
+<th class="px-md py-sm border-b border-surface-container-highest">Action Taken</th>
+<th class="px-md py-sm border-b border-surface-container-highest">Command Executed</th>
+<th class="px-md py-sm border-b border-surface-container-highest">Account / Region</th>
+<th class="px-md py-sm border-b border-surface-container-highest text-right">Timestamp</th>
+</tr>
+</thead>
+<tbody class="text-body-sm text-on-surface">
+<!-- Row 1 -->
+<tr class="border-b border-surface-container-highest hover:bg-blue-50 transition-colors">
+<td class="px-md py-sm"><input class="rounded-sm" type="checkbox"/></td>
+<td class="px-md py-sm">
+<div class="flex items-center gap-sm text-green-700 font-semibold">
+<span class="material-symbols-outlined text-green-600" data-weight="fill">check_circle</span>
+                                Success
+                            </div>
+</td>
+<td class="px-md py-sm font-code text-primary cursor-pointer hover:underline">i-0a8b2c4d6e8f0a1b2</td>
+<td class="px-md py-sm">Terminate unauthorized instance</td>
+<td class="px-md py-sm">
+<code class="bg-surface-container-low px-sm py-0.5 rounded text-code font-code border border-outline-variant">aws ec2 terminate-instances --instance-ids i-0a8b...</code>
+</td>
+<td class="px-md py-sm">
+<div class="text-on-secondary-container">9834-2201-1120</div>
+<div class="text-[10px] text-slate-400">us-east-1</div>
+</td>
+<td class="px-md py-sm text-right text-on-secondary-container">Oct 24, 2024, 14:22:10</td>
+</tr>
+<!-- Row 2 -->
+<tr class="border-b border-surface-container-highest hover:bg-blue-50 transition-colors">
+<td class="px-md py-sm"><input class="rounded-sm" type="checkbox"/></td>
+<td class="px-md py-sm">
+<div class="flex items-center gap-sm text-error font-semibold">
+<span class="material-symbols-outlined text-error" data-weight="fill">error</span>
+                                Failed
+                            </div>
+</td>
+<td class="px-md py-sm font-code text-primary cursor-pointer hover:underline">vol-ff990001cc</td>
+<td class="px-md py-sm">Snapshot orphaned EBS volume</td>
+<td class="px-md py-sm">
+<code class="bg-surface-container-low px-sm py-0.5 rounded text-code font-code border border-outline-variant">aws ec2 create-snapshot --volume-id vol-ff99...</code>
+</td>
+<td class="px-md py-sm">
+<div class="text-on-secondary-container">Production-Main</div>
+<div class="text-[10px] text-slate-400">eu-central-1</div>
+</td>
+<td class="px-md py-sm text-right text-on-secondary-container">Oct 24, 2024, 14:15:02</td>
+</tr>
+<!-- Row 3 -->
+<tr class="border-b border-surface-container-highest hover:bg-blue-50 transition-colors">
+<td class="px-md py-sm"><input class="rounded-sm" type="checkbox"/></td>
+<td class="px-md py-sm">
+<div class="flex items-center gap-sm text-green-700 font-semibold">
+<span class="material-symbols-outlined text-green-600" data-weight="fill">check_circle</span>
+                                Success
+                            </div>
+</td>
+<td class="px-md py-sm font-code text-primary cursor-pointer hover:underline">sg-091238475abcd</td>
+<td class="px-md py-sm">Revoke port 22 open to world</td>
+<td class="px-md py-sm">
+<code class="bg-surface-container-low px-sm py-0.5 rounded text-code font-code border border-outline-variant">aws ec2 revoke-security-group-ingress --group-id sg...</code>
+</td>
+<td class="px-md py-sm">
+<div class="text-on-secondary-container">4409-1221-9980</div>
+<div class="text-[10px] text-slate-400">us-west-2</div>
+</td>
+<td class="px-md py-sm text-right text-on-secondary-container">Oct 24, 2024, 13:58:45</td>
+</tr>
+<!-- Row 4 -->
+<tr class="border-b border-surface-container-highest hover:bg-blue-50 transition-colors">
+<td class="px-md py-sm"><input class="rounded-sm" type="checkbox"/></td>
+<td class="px-md py-sm">
+<div class="flex items-center gap-sm text-primary-fixed-dim font-semibold">
+<span class="material-symbols-outlined text-surface-tint" data-weight="fill">pending</span>
+                                In Progress
+                            </div>
+</td>
+<td class="px-md py-sm font-code text-primary cursor-pointer hover:underline">s3://cg-audit-logs-99</td>
+<td class="px-md py-sm">Enable bucket encryption</td>
+<td class="px-md py-sm">
+<code class="bg-surface-container-low px-sm py-0.5 rounded text-code font-code border border-outline-variant">aws s3api put-bucket-encryption --bucket cg-audit...</code>
+</td>
+<td class="px-md py-sm">
+<div class="text-on-secondary-container">Storage-Global</div>
+<div class="text-[10px] text-slate-400">us-east-1</div>
+</td>
+<td class="px-md py-sm text-right text-on-secondary-container">Oct 24, 2024, 13:42:19</td>
+</tr>
+<!-- Row 5 -->
+<tr class="border-b border-surface-container-highest hover:bg-blue-50 transition-colors">
+<td class="px-md py-sm"><input class="rounded-sm" type="checkbox"/></td>
+<td class="px-md py-sm">
+<div class="flex items-center gap-sm text-green-700 font-semibold">
+<span class="material-symbols-outlined text-green-600" data-weight="fill">check_circle</span>
+                                Success
+                            </div>
+</td>
+<td class="px-md py-sm font-code text-primary cursor-pointer hover:underline">user/security-bot-temp</td>
+<td class="px-md py-sm">Delete expired IAM access key</td>
+<td class="px-md py-sm">
+<code class="bg-surface-container-low px-sm py-0.5 rounded text-code font-code border border-outline-variant">aws iam delete-access-key --user-name security-bot...</code>
+</td>
+<td class="px-md py-sm">
+<div class="text-on-secondary-container">9834-2201-1120</div>
+<div class="text-[10px] text-slate-400">global</div>
+</td>
+<td class="px-md py-sm text-right text-on-secondary-container">Oct 24, 2024, 13:10:00</td>
+</tr>
+</tbody>
+</table>
+<!-- Table Footer -->
+<div class="p-md bg-surface-container-low flex justify-between items-center text-body-sm text-on-secondary-container">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-[16px]">info</span>
+                    Remediation history is retained for 90 days. For older logs, check the <span class="text-primary underline cursor-pointer">S3 Archive</span>.
+                </div>
+<div class="flex items-center gap-md">
+<select class="text-body-sm border-outline-variant bg-white focus:ring-primary-container py-xs">
+<option>50 per page</option>
+<option>100 per page</option>
+<option>250 per page</option>
+</select>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="flex justify-between items-center w-full px-6 py-2 fixed bottom-0 z-40 ml-[240px] bg-white dark:bg-slate-950 docked full-width bottom-0 border-t border-slate-200 dark:border-slate-800 flat no shadows font-['Inter'] text-[11px] text-slate-500 cursor-default">
+<div>© 2024 CloudGrid Security. All systems operational.</div>
+<div class="flex gap-md">
+<a class="text-slate-500 hover:underline hover:text-slate-900 dark:hover:text-white">Privacy Policy</a>
+<a class="text-slate-500 hover:underline hover:text-slate-900 dark:hover:text-white">Terms of Service</a>
+<a class="text-slate-500 hover:underline hover:text-slate-900 dark:hover:text-white">Cookie Preferences</a>
+<a class="text-slate-500 hover:underline hover:text-slate-900 dark:hover:text-white">Feedback</a>
+</div>
+</footer>
+</body></html>

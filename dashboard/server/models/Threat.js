@@ -52,6 +52,14 @@ const Threat = sequelize.define('Threat', {
     type: DataTypes.DATE,
     defaultValue: DataTypes.NOW,
   },
+  userId: {
+    type: DataTypes.INTEGER.UNSIGNED,
+    allowNull: true, // Allow null for legacy or global system threats
+  },
+  awsCredentialId: {
+    type: DataTypes.INTEGER.UNSIGNED,
+    allowNull: true,
+  },
 }, {
   tableName: 'threats',
   timestamps: true,

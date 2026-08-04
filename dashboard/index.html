@@ -1,19 +1,81 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cloud Grid — AI Self-Healing Infrastructure</title>
-  <meta name="description" content="Cloud Grid Dashboard: Monitor, analyze, and auto-remediate cloud infrastructure threats with AI-powered security." />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <title>Cloud Grid | Mission Control</title>
+  <meta name="description" content="AI-Powered Cloud Security Operations Center" />
+  
+  <!-- Core Design System -->
+  <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="stylesheet" href="/styles/variables.css" />
   <link rel="stylesheet" href="/styles/global.css" />
   <link rel="stylesheet" href="/styles/components.css" />
+  <link rel="stylesheet" href="/styles/utilities.css" />
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  
+  <style>
+    .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "error": "var(--error)",
+            "on-surface": "var(--text-heading)",
+            "outline": "var(--border-color)",
+            "primary": "var(--primary)",
+            "primary-dim": "var(--primary-dim)",
+            "on-background": "var(--text-heading)",
+            "secondary": "var(--secondary)",
+            "tertiary": "var(--text-muted)",
+            "surface": "var(--bg-card)",
+            "background": "var(--bg-base)",
+            "error-container": "var(--critical-bg)",
+            "primary-container": "var(--primary-glow)",
+            "secondary-container": "var(--bg-well)",
+            "on-secondary-container": "var(--text-primary)",
+            "surface-container-low": "var(--bg-well)"
+          },
+          "spacing": {
+            "lg": "24px",
+            "md": "16px",
+            "xs": "4px",
+            "gutter": "16px",
+            "sm": "8px",
+            "xl": "32px",
+          },
+          "borderRadius": {
+            "none": "0",
+            "sm": "var(--radius-sm)",
+            "md": "var(--radius-md)",
+            "lg": "var(--radius-lg)",
+            "full": "9999px"
+          },
+          "fontSize": {
+            "display": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+            "h2": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+            "code": ["13px", {"lineHeight": "20px", "fontWeight": "400"}],
+            "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+            "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+            "h3": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+            "h1": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+            "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+          }
+        }
+      }
+    }
+  </script>
 </head>
-<body>
+<body class="bg-background text-on-background min-h-screen">
   <div id="app"></div>
   <script type="module" src="/js/app.js"></script>
 </body>

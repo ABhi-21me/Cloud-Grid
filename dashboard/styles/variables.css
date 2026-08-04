@@ -1,180 +1,222 @@
-/* ============================================
-   CLOUD GRID — ULTRA-PREMIUM VERCEL/LINEAR DESIGN TOKENS
-   ============================================ */
+/* ============================================================
+   CLOUDGRID — AWS LIGHT THEME DESIGN SYSTEM
+   Matches the Stitch-generated CloudGrid Security Platform design
+   ============================================================ */
+
+/* ---- Google Fonts ---- */
+@import url('https://fonts.googleapis.com/css2?family=Amazon+Ember:wght@400;500;700&family=Open+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 :root {
-  /* ---- Modern Core Colors (Neon/Cyber Accents) ---- */
-  --aws-squid-ink: #000000; 
-  --aws-smile: #8B5CF6; /* Vibrant Violet */
-  --aws-smile-hover: #A78BFA;
-  --aws-anchor: #3B82F6; /* Vercel Blue */
-  --aws-anchor-hover: #60A5FA;
+  /* ==================================================
+     COLOR PALETTE — AWS CONSOLE STYLE (LIGHT)
+  ================================================== */
 
-  /* ---- Deep Dark Backgrounds ---- */
-  --bg-primary: #000000; /* Pure black foundation */
-  --bg-secondary: #0A0A0A; /* Deep dark grey */
-  --bg-card: rgba(255, 255, 255, 0.03); /* Barely visible glass */
-  --bg-card-hover: rgba(255, 255, 255, 0.06);
-  --bg-sidebar: rgba(10, 10, 10, 0.75); 
-  --bg-sidebar-hover: rgba(255, 255, 255, 0.05);
-  --bg-sidebar-active: rgba(139, 92, 246, 0.15); /* Purple tint active */
-  --bg-input: rgba(255, 255, 255, 0.05);
-  --bg-header: rgba(0, 0, 0, 0.8); 
-  --bg-subheader: rgba(10, 10, 10, 0.85);
-  --bg-table-header: rgba(255, 255, 255, 0.02);
-  --bg-table-stripe: rgba(255, 255, 255, 0.01);
-  --bg-overlay: rgba(0, 0, 0, 0.8);
-  --bg-well: rgba(255, 255, 255, 0.02);
+  /* Backgrounds */
+  --bg-base:         #F2F3F3;  /* Main page background */
+  --bg-sidebar:      #1A222E;  /* Dark navy sidebar */
+  --bg-header:       #232F3E;  /* Top header bar */
+  --bg-card:         #FFFFFF;  /* Card / panel background */
+  --bg-well:         #F8F9FA;  /* Subtle alternate rows, filter bars */
+  --bg-subheader:    #FFFFFF;  /* Secondary nav bar */
+  --bg-overlay:      rgba(255,255,255,0.96);
+  --bg-secondary:    #EAEDED;  /* Skeleton loaders */
 
-  /* ---- Refined Severity Colors (Neon Tinted & Pastel) ---- */
-  --critical: #FF6B6B; /* Soft Pastel Rose */
-  --critical-bg: rgba(255, 107, 107, 0.15);
-  --critical-border: rgba(255, 107, 107, 0.25);
-  --high: #FFA06A; /* Soft Peach */
-  --high-bg: rgba(255, 160, 106, 0.15);
-  --high-border: rgba(255, 160, 106, 0.25);
-  --medium: #FFD166; /* Sunny Yellow */
-  --medium-bg: rgba(255, 209, 102, 0.15);
-  --medium-border: rgba(255, 209, 102, 0.25);
-  --low: #06D6A0; /* Mint Green */
-  --low-bg: rgba(6, 214, 160, 0.15);
-  --low-border: rgba(6, 214, 160, 0.25);
+  /* Sidebar-specific */
+  --sidebar-hover:   rgba(255,255,255,0.08);
+  --sidebar-active:  rgba(255,255,255,0.12);
+  --sidebar-text:    #FFFFFF;
+  --sidebar-muted:   rgba(255,255,255,0.55);
+  --sidebar-border:  rgba(255,255,255,0.08);
 
-  /* ---- Status Colors ---- */
-  --success: #06D6A0;
-  --success-bg: rgba(6, 214, 160, 0.15);
-  --success-border: rgba(6, 214, 160, 0.25);
-  --warning: #FFD166;
-  --warning-bg: rgba(255, 209, 102, 0.15);
-  --error: #FF6B6B;
-  --error-bg: rgba(255, 107, 107, 0.15);
-  --info: #845EC2; /* Dreamy Indigo */
-  --info-bg: rgba(132, 94, 194, 0.15);
-  --info-border: rgba(132, 94, 194, 0.25);
+  /* Primary brand — AWS Orange */
+  --primary:         #FF9900;
+  --primary-dim:     #E68A00;
+  --primary-light:   #FFF3CD;
+  --primary-glow:    rgba(255,153,0,0.2);
+  --aws-smile:       #FF9900;
 
-  /* ---- Pure High-Contrast Typography ---- */
-  --text-primary: #EDEDED;
-  --text-secondary: #A1A1AA; /* Zinc 400 */
-  --text-muted: #71717A; /* Zinc 500 */
-  --text-link: #8B5CF6;
-  --text-inverse: #000000;
-  --text-heading: #FFFFFF;
-  --text-label: #A1A1AA;
+  /* Secondary — AWS Orange */
+  --secondary:       #E68A00;
+  --secondary-light: #FFF3CD;
 
-  /* ---- Micro-Borders ---- */
-  --border-color: rgba(255, 255, 255, 0.1);
-  --border-color-hover: rgba(255, 255, 255, 0.2);
-  --border-divider: rgba(255, 255, 255, 0.06);
-  --border-focus: #8B5CF6;
+  /* Semantic */
+  --success:         #1D8102;
+  --success-bg:      #EBF6EA;
+  --success-border:  #A9D49A;
 
-  /* ---- Typography ---- */
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
-  --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
-  --text-base: 1rem;
-  --text-lg: 1.125rem;
-  --text-xl: 1.25rem;
-  --text-2xl: 1.5rem;
-  --text-3xl: 2rem;
-  --text-4xl: 2.5rem;
+  --warning:         #FF9900;
+  --warning-bg:      #FFF3CD;
+  --warning-border:  #FFDB6D;
 
-  /* ---- Spacing ---- */
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 0.75rem;
-  --space-4: 1rem;
-  --space-5: 1.5rem;
-  --space-6: 2rem;
-  --space-8: 2.5rem;
-  --space-10: 3rem;
-  --space-12: 4rem;
+  --critical:        #D13212;
+  --critical-bg:     #FCEBE8;
+  --critical-border: #F5BCAE;
 
-  /* ---- Radius ---- */
-  --radius-sm: 12px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
-  --radius-xl: 32px;
-  --radius-full: 9999px;
+  --high:            #FF9900;
+  --high-bg:         #FFF3CD;
+  --high-border:     #FFDB6D;
 
-  /* ---- Ultra-Premium Dark Shadows (Glowing Depth) ---- */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-  --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-  --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.02);
-  --shadow-card-hover: 0 12px 30px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-  --shadow-float: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.1);
-  --shadow-inset: inset 0 2px 4px rgba(0, 0, 0, 0.5);
+  --medium:          #E68A00;
+  --medium-bg:       #FFF3CD;
+  --medium-border:   #FFDB6D;
 
-  /* ---- Fluid Transitions ---- */
-  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-base: 300ms cubic-bezier(0.2, 0.8, 0.2, 1); /* Smoother elastic out */
-  --transition-slow: 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
-  --transition-bounce: 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  --low:             #1D8102;
+  --low-bg:          #EBF6EA;
+  --low-border:      #A9D49A;
 
-  /* ---- Layout ---- */
-  --sidebar-width: 250px; /* Slightly wider */
-  --header-height: 56px; /* Taller, more breathing room */
-  --subheader-height: 56px;
+  --info:            #E68A00;
+  --info-bg:         #FFF3CD;
+  --info-border:     #FFDB6D;
+
+  --error:           #D13212;
+  --error-bg:        #FCEBE8;
+
+  /* Text */
+  --text-heading:    #16191F;
+  --text-primary:    #414750;
+  --text-secondary:  #68707C;
+  --text-muted:      #9AA3AC;
+  --text-link:       #FF9900;
+  --text-inverse:    #FFFFFF;
+  --on-surface:      #16191F;
+
+  /* Borders */
+  --border-color:        #EAEDED;
+  --border-color-hover:  #AEB6BF;
+  --border-divider:      #E1E4E8;
+
+  /* Elevation / shadows — FLAT AWS STYLE */
+  --shadow-sm:   none;
+  --shadow-md:   none;
+  --shadow-lg:   0 4px 12px rgba(0,0,0,0.1); /* Subtle shadow for modals only */
+  --shadow-xl:   0 8px 24px rgba(0,0,0,0.15); /* For main popovers */
+  --shadow-float: 0 12px 32px rgba(0,0,0,0.18);
+
+  /* ==================================================
+     TYPOGRAPHY
+  ================================================== */
+  --font-sans:  'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono:  'JetBrains Mono', 'Consolas', monospace;
+
+  /* Size scale */
+  --text-xs:   11px;
+  --text-sm:   12px;
+  --text-base: 14px;
+  --text-md:   14px;
+  --text-lg:   16px;
+  --text-xl:   18px;
+  --text-2xl:  20px;
+  --text-3xl:  24px;
+
+  /* Heading styles */
+  --text-h1:  20px;  --font-h1: 700;
+  --text-h2:  16px;  --font-h2: 700;
+  --text-h3:  14px;  --font-h3: 600;
+
+  /* Body */
+  --text-body-md: 14px;
+  --text-body-sm: 12px;
+
+  /* ==================================================
+     SPACING
+  ================================================== */
+  --space-1:   4px;
+  --space-2:   8px;
+  --space-3:   12px;
+  --space-4:   16px;
+  --space-5:   20px;
+  --space-6:   24px;
+  --space-8:   32px;
+  --space-10:  40px;
+  --space-12:  48px;
+  --space-16:  64px;
+
+  /* Convenience aliases */
+  --p-xs: 4px;
+  --p-sm: 8px;
+  --p-md: 16px;
+  --p-lg: 24px;
+
+  /* ==================================================
+     LAYOUT
+  ================================================== */
+  --sidebar-width:    220px;
+  --header-height:    52px;
+  --subheader-height: 40px;
+
+  /* ==================================================
+     RADII — RIGID MISSION CONTROL STYLE
+  ================================================== */
+  --radius-sm:  4px;
+  --radius-md:  8px;
+  --radius-lg:  12px;
+  --radius-xl:  16px;
+  --radius-full: 9999px; /* Reserved for circular elements like status indicators */
+
+  /* ==================================================
+     TRANSITIONS
+  ================================================== */
+  --transition-fast:   all 0.1s ease;
+  --transition-base:   all 0.2s ease;
+  --transition-bounce: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ==================================================
+     COMPONENT TOKEN ALIASES
+  ================================================== */
+  --surface-subtle:         var(--bg-well);
+  --surface-tint:           var(--primary);
+  --surface-container:      #FFFFFF;
+  --surface-container-low:  #F8F9FA;
+  --surface-container-lowest: #FFFFFF;
+  --surface-container-high: #F2F3F3;
+  --surface-container-highest: #E1E4E8;
+  --border-interactive:     var(--primary);
+  --border-outline:         var(--border-divider);
+  --border-outline-variant: #EAEDED;
+  --focus-ring:             rgba(255,153,0,0.4);
+  --gap-gutter:             16px;
+
+  /* Legacy map (keeps old JS/CSS from breaking) */
+  --text-on-surface:        var(--text-heading);
+  --bg-sidebar-active:      var(--sidebar-active);
+  --bg-primary:             var(--primary);
+  --text-link-color:        var(--text-link);
+
+  /* Gradient */
+  --gradient-primary: linear-gradient(135deg, #FF9900, #E68A00);
+  --gradient-header:  linear-gradient(180deg, #232F3E, #1A222E);
 }
 
-
-/* ============================================
-   LIGHT MODE TOKENS
-   ============================================ */
-[data-theme='light'] {
-  --bg-primary: #F8FAFC;
-  --bg-secondary: #FFFFFF;
-  --bg-card: rgba(255, 255, 255, 0.75);
-  --bg-card-hover: rgba(255, 255, 255, 0.95);
-  --bg-sidebar: rgba(255, 255, 255, 0.85);
-  --bg-sidebar-hover: rgba(241, 245, 249, 0.8);
-  --bg-sidebar-active: rgba(99, 102, 241, 0.1);
-  --bg-input: #FFFFFF;
-  --bg-header: rgba(255, 255, 255, 0.85);
-  --bg-subheader: rgba(248, 250, 252, 0.85);
-  --bg-table-header: #F1F5F9;
-  --bg-table-stripe: rgba(248, 250, 252, 0.5);
-  --bg-overlay: rgba(15, 23, 42, 0.3);
-  --bg-well: #F1F5F9;
-
-  --text-primary: #0F172A;
-  --text-secondary: #475569;
-  --text-muted: #64748B;
-  --text-inverse: #FFFFFF;
-  --text-heading: #020617;
-  --text-label: #475569;
-
-  --border-color: rgba(0, 0, 0, 0.08);
-  --border-color-hover: rgba(0, 0, 0, 0.15);
-  --border-divider: rgba(0, 0, 0, 0.05);
-
-  --shadow-sm: 0 1px 2px rgba(0, 28, 36, 0.08), 0 0 1px rgba(0, 28, 36, 0.04);
-  --shadow-md: 0 2px 8px rgba(0, 28, 36, 0.1), 0 1px 2px rgba(0, 28, 36, 0.06);
-  --shadow-lg: 0 8px 24px rgba(0, 28, 36, 0.12), 0 2px 6px rgba(0, 28, 36, 0.06);
-  --shadow-xl: 0 16px 48px rgba(0, 28, 36, 0.14), 0 4px 12px rgba(0, 28, 36, 0.08);
-  --shadow-card: 0 1px 3px rgba(0, 28, 36, 0.06), 0 1px 2px rgba(0, 28, 36, 0.04);
-  --shadow-card-hover: 0 8px 25px rgba(0, 28, 36, 0.12), 0 3px 8px rgba(0, 28, 36, 0.08);
-  --shadow-float: 0 12px 36px rgba(0, 28, 36, 0.15), 0 4px 12px rgba(0, 28, 36, 0.1);
-  --shadow-inset: inset 0 2px 4px rgba(0, 28, 36, 0.06);
+/* ==================================================
+   [data-theme="light"]  — ensure always light
+================================================== */
+[data-theme="light"],
+html {
+  color-scheme: light;
 }
-[data-theme='light'] body {
-  background-color: #FDFBF7;
-  background-image: 
-    radial-gradient(circle at 10% 20%, rgba(255, 175, 189, 0.3), transparent 45%),
-    radial-gradient(circle at 90% 40%, rgba(255, 195, 160, 0.3), transparent 45%),
-    radial-gradient(circle at 60% 80%, rgba(161, 196, 253, 0.3), transparent 50%);
+
+/* ==================================================
+   UTILITY: spacing helpers used inline by JS
+================================================== */
+.p-xs { padding: var(--p-xs); }
+.p-sm { padding: var(--p-sm); }
+.p-md { padding: var(--p-md); }
+.p-lg { padding: var(--p-lg); }
+
+.space-y-lg > * + * { margin-top: var(--space-6); }
+.space-y-sm > * + * { margin-top: var(--space-3); }
+
+/* ==================================================
+   GRID helpers
+================================================== */
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-4); }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-4); }
+
+@media (max-width: 1100px) {
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
 }
-[data-theme='light'] .terminal {
-  background: #FFFFFF;
+@media (max-width: 640px) {
+  .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
 }
-[data-theme='light'] .terminal-header {
-  background: #F8FAFC;
-  border-bottom: 1px solid rgba(0,0,0,0.05);
-}
-[data-theme='light'] .aws-header-logo-text { color: #0F172A; }
-[data-theme='light'] .aws-header-link { color: #475569; }
-[data-theme='light'] .aws-header-link:hover { color: #0F172A; background: rgba(0,0,0,0.04); }
-[data-theme='light'] .aws-header-account { color: #475569; }
-[data-theme='light'] .aws-header-region { color: #475569; border-color: rgba(0,0,0,0.1); }

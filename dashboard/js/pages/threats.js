@@ -1,79 +1,135 @@
-/* ============================================
-   THREATS PAGE — AWS Console Style (DB-backed)
-   ============================================ */
-import { fetchThreats } from '../data.js';
+import { fetchThreats, simulateAttack, fetchInstances, fetchS3Buckets } from '../data.js';
+import { showToast } from '../utils/toast.js';
 
 export async function renderThreats() {
   const findings = await fetchThreats();
 
-  // Collect unique instances for filter dropdown
+  // Collect unique threat instance IDs for the resource dropdown
   const instanceMap = {};
   findings.forEach(f => {
     if (f.instanceId && !instanceMap[f.instanceId]) {
       instanceMap[f.instanceId] = f.instanceName || f.instanceId;
     }
   });
+  setTimeout(() => initThreatsLogic(), 50);
 
   return `
-    <div class="page-container" id="threats-page">
-      <div class="page-header">
-        <h1>Threat Analysis</h1>
-        <p>AI-detected security findings stored in Cloud Grid database (live from simulator & Lambda)</p>
-      </div>
+    <div class="page-container animate-fade-in max-w-[1400px] mx-auto py-10 px-6" id="threats-page">
 
-      <!-- Filter Bar -->
-      <div class="filter-bar" style="margin-bottom: var(--space-4); flex-wrap: wrap; gap: var(--space-2);">
-        <span style="font-size: var(--text-xs); color: var(--text-muted); font-weight: 700; margin-right: var(--space-2); text-transform: uppercase;">Severity:</span>
-        <button class="filter-chip active" data-filter="all" onclick="window.filterThreats('all')">All (${findings.length})</button>
-        <button class="filter-chip" data-filter="CRITICAL" onclick="window.filterThreats('CRITICAL')">Critical (${findings.filter(f=>f.severity==='CRITICAL').length})</button>
-        <button class="filter-chip" data-filter="HIGH" onclick="window.filterThreats('HIGH')">High (${findings.filter(f=>f.severity==='HIGH').length})</button>
-        <button class="filter-chip" data-filter="MEDIUM" onclick="window.filterThreats('MEDIUM')">Medium (${findings.filter(f=>f.severity==='MEDIUM').length})</button>
-        <button class="filter-chip" data-filter="LOW" onclick="window.filterThreats('LOW')">Low (${findings.filter(f=>f.severity==='LOW').length})</button>
-
-        <!-- Instance Filter -->
-        ${Object.keys(instanceMap).length > 0 ? `
-          <span style="font-size: var(--text-xs); color: var(--text-muted); font-weight: 700; margin-left: var(--space-4); text-transform: uppercase;">Instance:</span>
-          <select id="instance-filter" onchange="window.filterByInstance(this.value)" style="
-            appearance: none; -webkit-appearance: none;
-            background-color: var(--bg-well); border: 1px solid var(--border-divider);
-            color: var(--text-primary); font-size: var(--text-xs); font-family: var(--font-mono);
-            padding: 4px 28px 4px 10px; border-radius: var(--radius-sm); outline: none; cursor: pointer;
-          ">
-            <option value="all">All Instances</option>
-            ${Object.entries(instanceMap).map(([id, name]) =>
-              `<option value="${id}">${name} (${id})</option>`
-            ).join('')}
-          </select>
-        ` : ''}
-      </div>
-
-      ${findings.length === 0 ? `
-        <div class="aws-panel">
-          <div class="aws-panel-body" style="text-align: center; padding: var(--space-8);">
-            <div style="font-size: 2rem; margin-bottom: var(--space-3);">✅</div>
-            <div style="font-weight: 600; color: var(--success); margin-bottom: var(--space-2);">No Threats in Database</div>
-            <div style="font-size: var(--text-sm); color: var(--text-muted);">Run the attack simulator or a manual scan to populate threats.</div>
+      <!-- Page Header -->
+      <div class="flex justify-between items-end mb-10 border-b border-slate-100 pb-6">
+        <div>
+          <nav class="flex text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2">
+            <span class="hover:text-slate-800 cursor-pointer">Security Ops</span>
+            <span class="mx-2 text-slate-300">/</span>
+            <span class="text-[#ff9900]">Threat Intelligence</span>
+          </nav>
+          <div class="flex items-center gap-4">
+            <h1 class="text-3xl font-black text-slate-900 uppercase tracking-tighter">Threat Detection Center</h1>
+            <div class="bg-slate-100 text-slate-600 px-3 py-1 rounded text-[10px] font-black border border-slate-200 uppercase tracking-widest">${findings.length} FINDINGS DETECTED</div>
           </div>
         </div>
+        <div class="flex gap-3">
+          <button class="bg-white border border-slate-200 px-4 py-2 text-[10px] font-black uppercase tracking-widest text-slate-600 rounded-md hover:bg-slate-50 transition-all shadow-sm">
+            Export Intelligence
+          </button>
+          <button class="bg-[#ff9900] text-white px-4 py-2 text-[10px] font-black uppercase tracking-widest rounded-md hover:bg-[#ec7211] transition-all shadow-md" onclick="window.navigateTo('scan', { autoStart: true })">
+            Initiate Rapid Scan
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Dashboard Bar -->
+      <div class="bg-white border border-[#e1e4e8] rounded-md p-4 mb-10 shadow-sm flex flex-wrap items-center justify-between gap-6">
+        <div class="flex flex-wrap items-center gap-8">
+
+          <!-- Severity Selector -->
+          <div class="flex flex-col gap-2">
+            <span class="text-[9px] font-black text-slate-400 uppercase tracking-widest">Filter by Severity</span>
+            <div class="flex items-center gap-1 bg-slate-50 p-1 border border-slate-200 rounded">
+              <button class="threat-filter-chip px-3 py-1 text-[10px] font-black uppercase tracking-widest rounded transition-all bg-[#16191f] text-white" data-filter="all" onclick="window.filterThreats('all')">All</button>
+              <button class="threat-filter-chip px-3 py-1 text-[10px] font-black uppercase tracking-widest rounded transition-all text-slate-600 hover:bg-slate-100" data-filter="CRITICAL" onclick="window.filterThreats('CRITICAL')">Critical</button>
+              <button class="threat-filter-chip px-3 py-1 text-[10px] font-black uppercase tracking-widest rounded transition-all text-slate-600 hover:bg-slate-100" data-filter="HIGH" onclick="window.filterThreats('HIGH')">High</button>
+              <button class="threat-filter-chip px-3 py-1 text-[10px] font-black uppercase tracking-widest rounded transition-all text-slate-600 hover:bg-slate-100" data-filter="MEDIUM" onclick="window.filterThreats('MEDIUM')">Medium</button>
+            </div>
+          </div>
+
+          <!-- Unit Selector -->
+          ${Object.keys(instanceMap).length > 0 ? `
+            <div class="flex flex-col gap-2">
+              <span class="text-[9px] font-black text-slate-400 uppercase tracking-widest">Target Unit</span>
+              <select id="instance-filter" onchange="window.filterByInstance(this.value)"
+                class="p-2 text-[11px] font-black text-slate-900 border border-slate-200 rounded bg-white cursor-pointer min-w-[200px] uppercase tracking-tight focus:ring-2 focus:ring-[#ff9900]/20 focus:border-[#ff9900] outline-none">
+                <option value="all">ANY RESOURCE</option>
+                ${Object.entries(instanceMap).map(([id, name]) =>
+                  `<option value="${id}">${name.toUpperCase()}</option>`
+                ).join('')}
+              </select>
+            </div>
+          ` : ''}
+        </div>
+
+        <!-- Resource Protocol Toggle -->
+        <div class="flex flex-col gap-2 items-end">
+          <span class="text-[9px] font-black text-slate-400 uppercase tracking-widest">Protocol Type</span>
+          <div class="flex bg-slate-50 rounded border border-slate-200 p-1">
+            <button id="res-type-all" onclick="window.filterByResourceType('all')"
+              class="px-4 py-1 text-[10px] font-black uppercase tracking-widest rounded bg-white border border-slate-200 text-slate-900 shadow-sm transition-all">
+              All
+            </button>
+            <button id="res-type-ec2" onclick="window.filterByResourceType('ec2')"
+              class="px-4 py-1 text-[10px] font-black uppercase tracking-widest rounded text-slate-400 hover:text-slate-600 transition-all">
+              EC2 Compute
+            </button>
+            <button id="res-type-s3" onclick="window.filterByResourceType('s3')"
+              class="px-4 py-1 text-[10px] font-black uppercase tracking-widest rounded text-slate-400 hover:text-slate-600 transition-all">
+              S3 Storage
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Findings Data Grid -->
+      ${findings.length === 0 ? `
+        <div class="bg-white rounded-md border border-[#e1e4e8] shadow-sm flex flex-col items-center justify-center py-24 text-center">
+          <span class="material-symbols-outlined text-[48px] text-slate-200 mb-4" style="font-variation-settings:'wght' 200;">shield</span>
+          <h3 class="text-xs font-black text-slate-900 uppercase tracking-widest mb-2">Perimeter Secure</h3>
+          <p class="text-[11px] text-slate-500 font-bold uppercase tracking-tight mb-6">No threat signatures detected in current scan cycle.</p>
+          <button class="px-5 py-2.5 bg-[#ff9900] text-white text-[10px] font-black uppercase tracking-widest rounded-md transition-all shadow-md hover:bg-[#ec7211]" onclick="window.navigateTo('scan')">Execute Deep Scan</button>
+        </div>
       ` : `
-        <!-- Threats Table -->
-        <div class="table-wrapper">
-          <table class="data-table" id="threats-table">
-            <thead>
-              <tr>
-                <th>Severity</th>
-                <th>Instance</th>
-                <th>Issue</th>
-                <th>Category</th>
-                <th>Status</th>
-                <th>Time</th>
-                <th>Details</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${findings.map((f, i) => renderThreatRow(f, i)).join('')}
-            </tbody>
-          </table>
+        <div class="bg-white rounded-md border border-[#e1e4e8] shadow-sm overflow-hidden flex flex-col mb-10">
+          <div class="overflow-auto max-h-[calc(100vh-320px)]">
+            <table class="w-full text-left border-collapse" id="threats-table">
+              <thead class="sticky top-0 z-10 bg-slate-50 border-b border-[#eaeded]">
+                <tr>
+                  <th style="padding:12px 16px;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:0.1em;color:#68707c;width:120px;">Severity</th>
+                  <th style="padding:12px 16px;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:0.1em;color:#68707c;width:200px;">Target Resource</th>
+                  <th style="padding:12px 16px;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:0.1em;color:#68707c;">Issue Signature</th>
+                  <th style="padding:12px 16px;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:0.1em;color:#68707c;width:150px;">Ops Status</th>
+                  <th style="padding:12px 16px;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:0.1em;color:#68707c;width:160px;text-align:right;">Detected (UTC)</th>
+                  <th style="padding:12px 16px;width:60px;"></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#eaeded]" id="threats-table-body">
+                ${findings.map((f, i) => renderThreatRow(f, i)).join('')}
+              </tbody>
+            </table>
+          </div>
+          <!-- Grid Footer -->
+          <div class="p-4 bg-slate-50 flex justify-between items-center text-[10px] font-black uppercase tracking-widest text-slate-400 border-t border-[#eaeded]">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[16px]">verified_user</span>
+              Intelligence provided by <span class="text-[#0073bb] font-black">CloudGrid AI-Shield</span> v3.4.0
+            </div>
+            <div class="flex items-center gap-6">
+              <span class="text-slate-900">Telemetry Stream: Active</span>
+              <div class="flex border border-slate-200 rounded overflow-hidden shadow-sm">
+                <button class="p-1.5 bg-white hover:bg-slate-50 border-r border-slate-200 disabled:opacity-30"><span class="material-symbols-outlined text-slate-600">chevron_left</span></button>
+                <button class="p-1.5 bg-white hover:bg-slate-50"><span class="material-symbols-outlined text-slate-600">chevron_right</span></button>
+              </div>
+            </div>
+          </div>
         </div>
       `}
     </div>
@@ -81,57 +137,86 @@ export async function renderThreats() {
 }
 
 function renderThreatRow(finding, index) {
-  const badgeClass = `badge-${finding.severity.toLowerCase()}`;
-  const statusBadge = getStatusBadge(finding.status);
-  const time = finding.timestamp
-    ? new Date(finding.timestamp).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
-    : '—';
+  const sev = (finding.severity || 'LOW').toUpperCase();
+  const sevColors = {
+    CRITICAL: 'bg-[#fdf3f2] text-[#d13212] border-[#f8d7da]',
+    HIGH:     'bg-[#fff7e6] text-[#ec7211] border-[#ffe5b3]',
+    MEDIUM:   'bg-[#fcf8e3] text-[#8a6d3b] border-[#faebcc]',
+    LOW:      'bg-[#f0f2f5] text-[#68707c] border-[#d1d5db]',
+  };
+  const sevClass = sevColors[sev] || sevColors.LOW;
+
+  const ts = finding.timestamp || finding.detectedAt;
+  const dateStr = ts ? new Date(ts).toLocaleDateString('en-US', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase() : '—';
+  const timeStr = ts ? new Date(ts).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }) : '';
 
   return `
-    <tr class="threat-row" data-severity="${finding.severity}" data-instance="${finding.instanceId || ''}">
-      <td><span class="badge ${badgeClass}">${finding.severity}</span></td>
-      <td style="min-width: 160px;">
-        <div style="font-family: var(--font-mono); font-size: var(--text-xs); color: var(--text-primary); font-weight: 600; cursor: pointer;"
-             onclick="window.navigateTo('instances')" title="Go to Instances">
-          ${finding.instanceId || 'i-unknown'}
-        </div>
-        <div style="font-size: var(--text-xs); color: var(--text-muted); margin-top: 2px;">
-          ${finding.instanceName || '—'}
-        </div>
+    <tr class="threat-data-row hover:bg-slate-50 transition-colors group" data-severity="${sev}">
+      <!-- SEVERITY -->
+      <td style="padding:12px 16px;">
+        <span class="inline-block px-2 py-0.5 rounded text-[9px] font-black uppercase tracking-widest border ${sevClass}">${sev}</span>
       </td>
-      <td style="max-width: 280px;">
-        <div style="font-weight: 600; color: var(--text-primary); font-size: var(--text-sm);">${finding.issue}</div>
+
+      <!-- RESOURCE -->
+      <td style="padding:12px 16px;">
+        <div class="font-mono text-[11px] text-[#0073bb] font-black truncate max-w-[180px] hover:underline cursor-pointer">${finding.instanceId || 'GLOBAL'}</div>
+        <div class="text-[10px] font-black text-slate-400 mt-0.5 truncate max-w-[180px] uppercase tracking-tight">${finding.instanceName || 'CLOUD SERVICE'}</div>
       </td>
-      <td>
-        <span style="font-size: var(--text-xs); color: var(--text-muted); font-family: var(--font-mono); background: var(--bg-well); padding: 2px 8px; border-radius: var(--radius-sm); border: 1px solid var(--border-divider);">
-          ${finding.category || '—'}
-        </span>
+
+      <!-- INTELLIGENCE -->
+      <td style="padding:12px 16px;">
+        <div class="text-[11px] font-black text-slate-900 uppercase tracking-tight leading-snug">${finding.issue || finding.type || '—'}</div>
+        <div class="text-[9px] font-black text-slate-400 mt-0.5 uppercase tracking-widest">${finding.category || 'SECURITY ALERT'}</div>
       </td>
-      <td>${statusBadge}</td>
-      <td style="font-family: var(--font-mono); font-size: var(--text-xs); color: var(--text-muted); white-space: nowrap;">${time}</td>
-      <td>
-        <button class="btn btn-sm btn-link" onclick="window.toggleThreatDetail('${finding.id}')">
-          ▸ Expand
+
+      <!-- STATUS -->
+      <td style="padding:12px 16px;">
+        ${getStatusBadge(finding.status)}
+      </td>
+
+      <!-- DETECTED AT -->
+      <td style="padding:12px 16px;text-align:right;">
+        <div class="font-mono text-[10px] font-black text-slate-700">${dateStr}</div>
+        <div class="font-mono text-[10px] text-slate-400">${timeStr}</div>
+      </td>
+
+      <!-- EXPAND -->
+      <td style="padding:12px 16px;text-align:center;">
+        <button class="p-1 rounded bg-white border border-slate-200 text-slate-400 hover:text-slate-900 hover:border-slate-400 transition-all shadow-sm"
+          onclick="window.toggleThreatDetail('${finding.id}')" title="View Evidence">
+          <span class="material-symbols-outlined text-[18px]" data-icon="expand_more">expand_more</span>
         </button>
       </td>
     </tr>
-    <tr class="threat-detail-row" id="detail-${finding.id}" style="display: none;">
-      <td colspan="7" style="padding: 0;">
-        <div style="padding: var(--space-5); background: var(--bg-well); border-left: 3px solid ${getSeverityColor(finding.severity)};">
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5);">
-            <div>
-              <div style="font-size: var(--text-xs); color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: var(--space-2); font-weight: 700;">Evidence / Raw Log</div>
-              <div style="font-family: var(--font-mono); font-size: var(--text-xs); color: var(--text-primary); background: var(--bg-card); padding: var(--space-3); border-radius: var(--radius-md); border: 1px solid var(--border-divider); word-break: break-all;">${finding.evidence || 'N/A'}</div>
+
+    <!-- EXPANDABLE DETAIL ROW -->
+    <tr id="detail-${finding.id}" class="threat-detail-row hidden bg-slate-50/50">
+      <td colspan="6" class="px-6 pb-6 pt-2">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 border border-slate-200 rounded-md p-5 bg-white shadow-inner">
+          <!-- Evidence -->
+          <div>
+            <div class="flex items-center gap-2 mb-3">
+              <span class="material-symbols-outlined text-[16px] text-slate-400">code</span>
+              <span class="text-[10px] font-black text-slate-900 uppercase tracking-widest">Digital Evidence Log</span>
             </div>
-            <div>
-              <div style="font-size: var(--text-xs); color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: var(--space-2); font-weight: 700;">Remediation Action</div>
-              <div style="font-size: var(--text-sm); color: var(--text-secondary); margin-bottom: var(--space-3);">${finding.action || 'N/A'}</div>
-              ${finding.command ? `
-                <div style="font-size: var(--text-xs); color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: var(--space-2); font-weight: 700;">Command Executed</div>
-                <div style="font-family: var(--font-mono); font-size: var(--text-xs); background: #1A1D21; color: #27c93f; padding: var(--space-3); border-radius: var(--radius-md); word-break: break-all;">$ ${finding.command}</div>
-              ` : '<div style="font-size: var(--text-xs); color: var(--text-muted);">No command — monitoring only</div>'}
-              <div style="margin-top: var(--space-3); font-size: var(--text-xs); color: var(--text-muted);">Source: <code>${finding.source || 'manual'}</code></div>
+            <pre class="text-[10px] font-mono text-[#1d8102] bg-[#f8f9fa] rounded border border-slate-200 p-4 overflow-x-auto max-h-48 whitespace-pre-wrap break-all leading-relaxed">${finding.evidence || finding.details || 'NO_EVIDENCE_CAPTURED'}</pre>
+          </div>
+          <!-- Remediation -->
+          <div>
+            <div class="flex items-center gap-2 mb-3">
+              <span class="material-symbols-outlined text-[16px] text-[#ff9900]">healing</span>
+              <span class="text-[10px] font-black text-slate-900 uppercase tracking-widest">Remediation Protocol</span>
             </div>
+            <p class="text-[11px] font-bold text-slate-600 mb-4 uppercase tracking-tight">${finding.action || 'Manual operator intervention required'}</p>
+            ${finding.command ? `
+              <div class="text-[9px] font-black text-slate-400 uppercase tracking-widest mb-2">Automated Fix Command</div>
+              <div class="relative group">
+                <code class="block text-[10px] font-mono text-slate-900 bg-[#16191f] text-white px-4 py-3 rounded border border-slate-700 overflow-x-auto whitespace-pre font-bold shadow-lg">$ ${finding.command}</code>
+                <button class="absolute right-3 top-3 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-700 text-white p-1 rounded hover:bg-[#ff9900]" onclick="navigator.clipboard.writeText('${finding.command}')">
+                   <span class="material-symbols-outlined text-[14px]">content_copy</span>
+                </button>
+              </div>
+            ` : ''}
           </div>
         </div>
       </td>
@@ -139,55 +224,51 @@ function renderThreatRow(finding, index) {
   `;
 }
 
-function getSeverityColor(severity) {
-  const map = { CRITICAL: '#D13212', HIGH: '#FF9900', MEDIUM: '#F2C94C', LOW: '#1D8102' };
-  return map[severity] || '#0073BB';
-}
-
 function getStatusBadge(status) {
-  switch ((status || '').toLowerCase()) {
-    case 'remediated': return '<span class="badge badge-success">✓ Remediated</span>';
-    case 'blocked':    return '<span class="badge badge-error">✕ Blocked</span>';
-    case 'skipped':    return '<span class="badge badge-info">⊘ Skipped</span>';
-    case 'detected':   return '<span class="badge badge-warning">⚠ Detected</span>';
-    default:           return '<span class="badge badge-info">— Pending</span>';
-  }
+  const s = (status || '').toLowerCase();
+  const commonClasses = "inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[9px] font-black uppercase tracking-widest border whitespace-nowrap";
+  
+  if (s === 'remediated' || s === 'success')
+    return `<span class="${commonClasses} bg-[#f0fdf4] text-[#1d8102] border-[#bcf0da]"><span class="w-1.5 h-1.5 rounded-full bg-[#1d8102]"></span>SUCCESS</span>`;
+  if (s === 'blocked')
+    return `<span class="${commonClasses} bg-[#fef2f2] text-[#d13212] border-[#fecaca]"><span class="w-1.5 h-1.5 rounded-full bg-[#d13212]"></span>BLOCKED</span>`;
+  if (s === 'detected')
+    return `<span class="${commonClasses} bg-[#fff7ed] text-[#ec7211] border-[#fed7aa] animate-pulse"><span class="w-1.5 h-1.5 rounded-full bg-[#ec7211]"></span>DETECTED</span>`;
+  return `<span class="${commonClasses} bg-slate-50 text-slate-400 border-slate-200"><span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>MONITORING</span>`;
 }
 
-// ── Global handlers ─────────────────────────────────────────
+// ── Global handlers ──────────────────────────
 window.filterThreats = function(severity) {
-  const rows = document.querySelectorAll('.threat-row');
-  const chips = document.querySelectorAll('.filter-chip');
-  const instanceFilter = document.getElementById('instance-filter')?.value || 'all';
-
-  chips.forEach(c => c.classList.remove('active'));
-  document.querySelector(`[data-filter="${severity}"]`)?.classList.add('active');
+  const rows = document.querySelectorAll('#threats-table tbody tr.threat-data-row');
+  const chips = document.querySelectorAll('.threat-filter-chip');
+  
+  chips.forEach(c => {
+    c.className = 'threat-filter-chip px-3 py-1 text-[10px] font-black uppercase tracking-widest rounded transition-all text-slate-600 hover:bg-slate-100';
+  });
+  
+  const active = document.querySelector(`[data-filter="${severity}"]`);
+  if (active) active.className = 'threat-filter-chip px-3 py-1 text-[10px] font-black uppercase tracking-widest rounded transition-all bg-[#16191f] text-white shadow-sm';
 
   rows.forEach(row => {
-    const sevMatch = severity === 'all' || row.dataset.severity === severity;
-    const instMatch = instanceFilter === 'all' || row.dataset.instance === instanceFilter;
-    const show = sevMatch && instMatch;
+    const rowSev = row.dataset.severity;
+    const show = severity === 'all' || rowSev === severity;
     row.style.display = show ? '' : 'none';
-    const detailRow = row.nextElementSibling;
-    if (detailRow?.classList.contains('threat-detail-row')) {
-      detailRow.style.display = 'none';
+    const detailRows = row.nextElementSibling;
+    if (detailRows && detailRows.classList.contains('threat-detail-row')) {
+      if (!show) detailRows.classList.add('hidden');
     }
   });
 };
 
 window.filterByInstance = function(instanceId) {
-  const rows = document.querySelectorAll('.threat-row');
-  const chips = document.querySelectorAll('.filter-chip');
-  const activeSev = [...chips].find(c => c.classList.contains('active'))?.dataset.filter || 'all';
-
+  const rows = document.querySelectorAll('#threats-table tbody tr.threat-data-row');
   rows.forEach(row => {
-    const sevMatch = activeSev === 'all' || row.dataset.severity === activeSev;
-    const instMatch = instanceId === 'all' || row.dataset.instance === instanceId;
-    const show = sevMatch && instMatch;
+    const resource = row.querySelector('td:nth-child(2) .font-mono')?.textContent?.trim() || '';
+    const show = instanceId === 'all' || resource === instanceId;
     row.style.display = show ? '' : 'none';
     const detailRow = row.nextElementSibling;
-    if (detailRow?.classList.contains('threat-detail-row')) {
-      detailRow.style.display = 'none';
+    if (detailRow && detailRow.classList.contains('threat-detail-row')) {
+      if (!show) detailRow.classList.add('hidden');
     }
   });
 };
@@ -195,9 +276,118 @@ window.filterByInstance = function(instanceId) {
 window.toggleThreatDetail = function(id) {
   const detail = document.getElementById(`detail-${id}`);
   if (detail) {
-    const isVisible = detail.style.display !== 'none';
-    detail.style.display = isVisible ? 'none' : 'table-row';
-    const btn = detail.previousElementSibling?.querySelector('.btn');
-    if (btn) btn.textContent = isVisible ? '▸ Expand' : '▾ Collapse';
+    const isHidden = detail.classList.contains('hidden');
+    
+    // Hide all other details first
+    document.querySelectorAll('.threat-detail-row').forEach(r => r.classList.add('hidden'));
+    document.querySelectorAll('[data-icon="expand_more"]').forEach(i => i.style.transform = '');
+
+    if (isHidden) {
+      detail.classList.remove('hidden');
+      const parentRow = detail.previousElementSibling;
+      const icon = parentRow?.querySelector('[data-icon="expand_more"]');
+      if (icon) {
+        icon.style.transform = 'rotate(180deg)';
+        icon.style.transition = 'transform 0.2s cubic-bezier(0.4, 0, 0.2, 1)';
+      }
+    }
   }
 };
+
+// ── Resource Type Toggle (EC2 / S3 / All) ────────────────────
+window.filterByResourceType = async function(type) {
+  const allBtn  = document.getElementById('res-type-all');
+  const ec2Btn  = document.getElementById('res-type-ec2');
+  const s3Btn   = document.getElementById('res-type-s3');
+  
+  const activeClass   = 'px-4 py-1 text-[10px] font-black uppercase tracking-widest rounded bg-white border border-slate-200 text-slate-900 shadow-sm transition-all';
+  const inactiveClass = 'px-4 py-1 text-[10px] font-black uppercase tracking-widest rounded text-slate-400 hover:text-slate-600 transition-all';
+
+  if (allBtn)  allBtn.className  = type === 'all'  ? activeClass : inactiveClass;
+  if (ec2Btn)  ec2Btn.className  = type === 'ec2'  ? activeClass : inactiveClass;
+  if (s3Btn)   s3Btn.className   = type === 's3'   ? activeClass : inactiveClass;
+
+  const rows = document.querySelectorAll('#threats-table tbody tr.threat-data-row');
+  rows.forEach(row => {
+    const resourceCell = row.querySelector('td:nth-child(2) .font-mono')?.textContent?.trim() || '';
+    let show = true;
+    if (type === 'ec2') show = resourceCell.startsWith('i-');
+    if (type === 's3')  show = resourceCell.startsWith('s3://') || resourceCell.includes('s3-') || resourceCell.toLowerCase().includes('s3');
+    row.style.display = show ? '' : 'none';
+    const detailRow = row.nextElementSibling;
+    if (detailRow && detailRow.classList.contains('threat-detail-row') && !show) {
+      detailRow.classList.add('hidden');
+    }
+  });
+
+  const dropdown = document.getElementById('instance-filter');
+  if (!dropdown) return;
+
+  dropdown.innerHTML = '<option value="all">SYNCING TELEMETRY...</option>';
+  dropdown.disabled = true;
+
+  try {
+    let liveResources = [];
+
+    if (type === 'ec2' || type === 'all') {
+      const instances = await fetchInstances();
+      if (Array.isArray(instances)) {
+        instances.forEach(i => {
+          liveResources.push({ id: i.id, name: i.name || i.id, group: 'EC2' });
+        });
+      }
+    }
+
+    if (type === 's3' || type === 'all') {
+      const buckets = await fetchS3Buckets();
+      if (Array.isArray(buckets)) {
+        buckets.forEach(b => {
+          liveResources.push({ id: `s3://${b.name}`, name: b.name, group: 'S3' });
+        });
+      }
+    }
+
+    dropdown.innerHTML = '<option value="all">ANY RESOURCE</option>';
+    if (liveResources.length > 0) {
+      liveResources.forEach(r => {
+        const opt = document.createElement('option');
+        opt.value = r.id;
+        opt.textContent = `${r.group} | ${r.name.toUpperCase()}`;
+        dropdown.appendChild(opt);
+      });
+    }
+  } catch (err) {
+  } finally {
+    dropdown.disabled = false;
+  }
+};
+
+async function initThreatsLogic() {
+  const params = window.navigationParams;
+  if (params && params.resourceId) {
+    const resourceId = params.resourceId;
+    
+    // Select the resource in the dropdown if it exists
+    const dropdown = document.getElementById('instance-filter');
+    if (dropdown) {
+      // Wait a bit for the dropdown to be populated if it's dynamic
+      setTimeout(() => {
+        const options = Array.from(dropdown.options);
+        const match = options.find(opt => opt.value === resourceId || opt.value.includes(resourceId));
+        if (match) {
+          dropdown.value = match.value;
+          window.filterByInstance(match.value);
+        } else {
+          // Fallback: search-like filter
+          window.filterByInstance(resourceId);
+        }
+      }, 800); // Slightly longer for dynamic data
+    } else {
+       window.filterByInstance(resourceId);
+    }
+
+    // Clear params after use
+    window.navigationParams = null;
+  }
+}
+

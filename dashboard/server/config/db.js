@@ -1,6 +1,12 @@
 import { Sequelize } from 'sequelize';
 import mysql from 'mysql2/promise';
 
+// ── SSL config (Railway managed MySQL requires SSL) ───────────
+const sslOptions =
+  process.env.DB_SSL === 'true'
+    ? { ssl: { require: true, rejectUnauthorized: false } }
+    : {};
+
 // ── helper: create the database if it doesn't exist yet ──────
 async function ensureDatabase() {
   const conn = await mysql.createConnection({
@@ -8,6 +14,7 @@ async function ensureDatabase() {
     port: Number(process.env.DB_PORT) || 3306,
     user: process.env.DB_USER || 'root',
     password: (process.env.DB_PASS || '').trim(),
+    ...sslOptions,
   });
   await conn.query(`CREATE DATABASE IF NOT EXISTS \`${process.env.DB_NAME || 'cloudgrid'}\`;`);
   await conn.end();
@@ -22,9 +29,10 @@ export const sequelize = new Sequelize(
     host: process.env.DB_HOST || '127.0.0.1',
     port: Number(process.env.DB_PORT) || 3306,
     dialect: 'mysql',
-    logging: false,           // set to console.log to see SQL queries
+    logging: console.log,           // Enabled to see SQL queries in terminal
     dialectOptions: {
       connectTimeout: 5000,
+      ...sslOptions,
     },
     pool: {
       max: 10,
@@ -40,7 +48,7 @@ const connectDB = async () => {
   try {
     await ensureDatabase();               // create DB if missing
     await sequelize.authenticate();       // test connection
-    await sequelize.sync({ alter: true }); // create / update tables
+    await sequelize.sync();               // create tables if missing (no destructive alter)
     console.log('🗄️  MySQL connected and tables synced');
     return true;
   } catch (err) {

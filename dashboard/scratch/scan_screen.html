@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Manual Scan - CloudGrid</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+            font-size: 20px;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        
+        /* Custom scrollbar for terminal */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #1e1e1e;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #444;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed": "#171c23",
+                        "primary-fixed-dim": "#ffb86f",
+                        "inverse-primary": "#ffb86f",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-high": "#e7e8ec",
+                        "surface-dim": "#d9dade",
+                        "surface-container-low": "#f2f3f7",
+                        "secondary-fixed-dim": "#bbc7db",
+                        "primary-container": "#ff9900",
+                        "inverse-surface": "#2e3134",
+                        "background": "#f8f9fd",
+                        "surface-container": "#edeef2",
+                        "on-tertiary-container": "#3f444c",
+                        "outline-variant": "#dbc2ad",
+                        "on-error-container": "#93000a",
+                        "tertiary-container": "#adb1bb",
+                        "on-secondary-container": "#576474",
+                        "on-primary-fixed": "#2c1600",
+                        "surface-bright": "#f8f9fd",
+                        "secondary": "#535f70",
+                        "on-secondary-fixed": "#101c2b",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed": "#dee2ec",
+                        "primary-fixed": "#ffdcbd",
+                        "on-tertiary-fixed-variant": "#42474f",
+                        "on-secondary-fixed-variant": "#3c4858",
+                        "inverse-on-surface": "#eff1f5",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed-variant": "#693c00",
+                        "on-surface": "#191c1f",
+                        "on-surface-variant": "#554434",
+                        "surface-container-highest": "#e1e2e6",
+                        "secondary-container": "#d4e1f5",
+                        "surface-variant": "#e1e2e6",
+                        "outline": "#887361",
+                        "on-error": "#ffffff",
+                        "surface-tint": "#8a5100",
+                        "primary": "#8a5100",
+                        "tertiary-fixed-dim": "#c2c7d0",
+                        "on-background": "#191c1f",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-container": "#653a00",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed": "#d7e3f7",
+                        "on-secondary": "#ffffff",
+                        "surface": "#f8f9fd",
+                        "tertiary": "#5a5f67"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "topbar-height": "50px",
+                        "base": "4px",
+                        "sm": "8px",
+                        "gutter": "20px",
+                        "xs": "4px",
+                        "lg": "24px",
+                        "md": "16px",
+                        "sidebar-width": "240px",
+                        "xl": "32px"
+                    },
+                    "fontFamily": {
+                        "h1": ["Inter"],
+                        "code": ["JetBrains Mono", "monospace"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "h2": ["Inter"],
+                        "label-md": ["Inter"],
+                        "h3": ["Inter"]
+                    },
+                    "fontSize": {
+                        "h1": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "code": ["13px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-sm": ["12px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "700"}],
+                        "h2": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                        "h3": ["18px", {"lineHeight": "24px", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-surface-container-low text-on-surface">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full h-[50px] z-[100] bg-[#0f172a] border-b border-slate-700 flex items-center justify-between px-4">
+<div class="flex items-center gap-6">
+<span class="text-lg font-black text-white tracking-tight">CloudGrid</span>
+<nav class="hidden md:flex items-center gap-4">
+<a class="text-[14px] font-bold text-white opacity-100 transition-all duration-200" href="#">Services</a>
+<a class="text-[14px] font-normal text-white opacity-80 hover:opacity-100 transition-all duration-200" href="#">Resource Groups</a>
+</nav>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex items-center bg-slate-800 px-3 py-1 rounded text-[12px] text-white">
+<span class="opacity-70 mr-1">AWS-Admin</span>
+<span class="font-bold text-[#ff9900]">@ Global</span>
+</div>
+<div class="flex items-center gap-2 text-white opacity-80">
+<span class="material-symbols-outlined p-1 hover:bg-slate-800 rounded cursor-pointer" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined p-1 hover:bg-slate-800 rounded cursor-pointer" data-icon="help">help</span>
+<span class="material-symbols-outlined p-1 hover:bg-slate-800 rounded cursor-pointer" data-icon="settings">settings</span>
+</div>
+<img alt="User Account" class="w-8 h-8 rounded-full border border-slate-600" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1OAOZucbw-QIc4Ci56_3Gd-SlfqTZACAGLBT9FR0JFglYg1LD_iSK3rqnLFmr0lTf5SftrXlx1lKFDORLmMYJbdf38ECxX_TnLENbS1qQSFPrhERvgHJOottvYjKaApVySav-rzY2aYgLY7zAkhlW3Sp9OLk6JTK-zHlN2NDal5uhuYWNtGUtxoAWaCY1IMGD-QBr2MmLVd74QgLCiXQJPXlMS9gKsdeWUMKuVzNllcJjzSBQF3EEts61_p3jUD2ohkNpNAe2osY"/>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-[50px] w-60 h-[calc(100vh-50px)] border-r border-[#eaeded] bg-white flex flex-col">
+<div class="p-4 border-b border-[#eaeded]">
+<div class="flex items-center gap-2 mb-4">
+<div class="w-8 h-8 bg-surface-container-highest flex items-center justify-center rounded">
+<span class="material-symbols-outlined text-primary" data-icon="security">security</span>
+</div>
+<div>
+<h2 class="font-label-md text-label-md">Manual Scan</h2>
+<p class="text-[11px] text-on-surface-variant uppercase tracking-wider font-bold">Security &amp; Compliance</p>
+</div>
+</div>
+<button class="w-full bg-primary-container hover:brightness-95 text-on-primary-fixed font-bold text-[13px] py-2 px-4 rounded-lg flex items-center justify-center gap-2 transition-all">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
+                New Scan
+            </button>
+</div>
+<nav class="flex-1 overflow-y-auto py-2">
+<a class="flex items-center gap-3 text-slate-600 px-5 py-3 hover:bg-[#f2f3f7] hover:text-black transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="monitoring">monitoring</span>
+<span class="text-[13px] font-medium">Monitoring</span>
+</a>
+<a class="flex items-center gap-3 border-l-[4px] border-[#ff9900] bg-[#f2f3f7] text-[#ff9900] font-bold px-4 py-3" href="#">
+<span class="material-symbols-outlined" data-icon="bolt">bolt</span>
+<span class="text-[13px]">Actions</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 px-5 py-3 hover:bg-[#f2f3f7] hover:text-black transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="settings_applications">settings_applications</span>
+<span class="text-[13px] font-medium">System</span>
+</a>
+</nav>
+<div class="border-t border-[#eaeded] py-2">
+<a class="flex items-center gap-3 text-slate-600 px-5 py-3 hover:bg-[#f2f3f7] transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="text-[13px] font-medium">Documentation</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 px-5 py-3 hover:bg-[#f2f3f7] transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="support_agent">support_agent</span>
+<span class="text-[13px] font-medium">Support</span>
+</a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="ml-60 mt-[50px] p-6 max-w-[1600px]">
+<!-- Header -->
+<header class="mb-6 flex justify-between items-end">
+<div>
+<h1 class="font-h1 text-h1 text-on-surface">Manual Scan</h1>
+<p class="font-body-md text-on-surface-variant">Run targeted security audits on specific infrastructure components.</p>
+</div>
+<div class="flex items-center gap-2 bg-white border border-[#eaeded] px-3 py-1.5 rounded-lg">
+<span class="relative flex h-2.5 w-2.5">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500"></span>
+</span>
+<span class="text-xs font-bold text-on-surface-variant uppercase tracking-wide">System Status: Online</span>
+</div>
+</header>
+<!-- Dashboard Cards Section (Moved up) -->
+<section class="mb-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-white border border-[#eaeded] p-4 rounded-lg flex items-center gap-4">
+<div class="bg-primary-container/10 p-3 rounded-full">
+<span class="material-symbols-outlined text-primary" data-icon="history">history</span>
+</div>
+<div>
+<p class="text-[12px] text-on-surface-variant font-bold uppercase tracking-tight">Last Scan</p>
+<p class="text-[18px] font-bold">14 minutes ago</p>
+</div>
+</div>
+<div class="bg-white border border-[#eaeded] p-4 rounded-lg flex items-center gap-4">
+<div class="bg-red-50 p-3 rounded-full">
+<span class="material-symbols-outlined text-error" data-icon="gpp_maybe">gpp_maybe</span>
+</div>
+<div>
+<p class="text-[12px] text-on-surface-variant font-bold uppercase tracking-tight">Active Threats</p>
+<p class="text-[18px] font-bold">0 detected</p>
+</div>
+</div>
+<div class="bg-white border border-[#eaeded] p-4 rounded-lg flex items-center gap-4">
+<div class="bg-blue-50 p-3 rounded-full">
+<span class="material-symbols-outlined text-[#0073bb]" data-icon="task_alt">task_alt</span>
+</div>
+<div>
+<p class="text-[12px] text-on-surface-variant font-bold uppercase tracking-tight">Compliance Score</p>
+<p class="text-[18px] font-bold">98.2%</p>
+</div>
+</div>
+</section>
+<!-- Content Area -->
+<div class="space-y-8">
+<!-- Resource Selection -->
+<section>
+<div class="bg-white border border-[#eaeded] rounded shadow-sm overflow-hidden flex flex-col">
+<div class="px-5 py-4 border-b border-[#eaeded] flex items-center justify-between bg-white">
+<h3 class="font-label-md text-label-md">Resource Selection</h3>
+<div class="flex bg-surface-container-low p-1 rounded">
+<button class="px-3 py-1 text-xs font-bold bg-white shadow-sm rounded border border-[#eaeded]">EC2 Instances</button>
+<button class="px-3 py-1 text-xs font-medium text-on-surface-variant hover:text-on-surface">S3 Buckets</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-[12px] font-bold text-on-surface-variant uppercase tracking-wider border-b border-[#eaeded]">
+<th class="px-5 py-3 w-10">
+<input class="rounded border-slate-300 text-[#ff9900] focus:ring-[#ff9900]" type="checkbox"/>
+</th>
+<th class="px-4 py-3">Resource ID</th>
+<th class="px-4 py-3">Name</th>
+<th class="px-4 py-3 text-right">Status</th>
+</tr>
+</thead>
+<tbody class="text-[13px]">
+<tr class="border-b border-[#eaeded] hover:bg-surface-container-lowest transition-colors">
+<td class="px-5 py-3">
+<input checked="" class="rounded border-slate-300 text-[#ff9900] focus:ring-[#ff9900]" type="checkbox"/>
+</td>
+<td class="px-4 py-3 font-mono text-[#0073bb]">i-0a2b3c4d5e6f</td>
+<td class="px-4 py-3 font-medium">production-web-01</td>
+<td class="px-4 py-3 text-right">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-green-50 text-green-700 border border-green-200">RUNNING</span>
+</td>
+</tr>
+<tr class="border-b border-[#eaeded] hover:bg-surface-container-lowest transition-colors">
+<td class="px-5 py-3">
+<input class="rounded border-slate-300 text-[#ff9900] focus:ring-[#ff9900]" type="checkbox"/>
+</td>
+<td class="px-4 py-3 font-mono text-[#0073bb]">i-1g2h3i4j5k6l</td>
+<td class="px-4 py-3 font-medium">staging-db-primary</td>
+<td class="px-4 py-3 text-right">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-green-50 text-green-700 border border-green-200">RUNNING</span>
+</td>
+</tr>
+<tr class="border-b border-[#eaeded] hover:bg-surface-container-lowest transition-colors">
+<td class="px-5 py-3">
+<input checked="" class="rounded border-slate-300 text-[#ff9900] focus:ring-[#ff9900]" type="checkbox"/>
+</td>
+<td class="px-4 py-3 font-mono text-[#0073bb]">i-7m8n9o0p1q2r</td>
+<td class="px-4 py-3 font-medium">utility-worker-node</td>
+<td class="px-4 py-3 text-right">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-slate-100 text-slate-600 border border-slate-200">STOPPED</span>
+</td>
+</tr>
+<tr class="border-b border-[#eaeded] hover:bg-surface-container-lowest transition-colors">
+<td class="px-5 py-3">
+<input class="rounded border-slate-300 text-[#ff9900] focus:ring-[#ff9900]" type="checkbox"/>
+</td>
+<td class="px-4 py-3 font-mono text-[#0073bb]">i-3s4t5u6v7w8x</td>
+<td class="px-4 py-3 font-medium">legacy-proxy-02</td>
+<td class="px-4 py-3 text-right">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-green-50 text-green-700 border border-green-200">RUNNING</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-5 bg-white border-t border-[#eaeded]">
+<button class="w-full h-12 bg-[#ff9900] hover:bg-[#ec8d00] text-white font-bold text-[15px] rounded-lg flex items-center justify-center gap-3 transition-colors shadow-sm">
+<span class="material-symbols-outlined" data-icon="rocket_launch">rocket_launch</span>
+                        Initialize Scan
+                    </button>
+<p class="text-[11px] text-center mt-3 text-on-surface-variant">Scanning 2 selected resources will consume approximately 4 credits.</p>
+</div>
+</div>
+</section>
+<!-- Full-Width MacOS Style Terminal -->
+<section>
+<div class="bg-[#1e1e1e] rounded-xl shadow-2xl overflow-hidden flex flex-col border border-[#333]">
+<!-- MacOS Terminal Title Bar -->
+<div class="flex items-center justify-between px-4 py-3 bg-[#323233] border-b border-[#1e1e1e]">
+<div class="flex items-center gap-2">
+<div class="flex gap-2">
+<div class="w-3 h-3 rounded-full bg-[#ff5f56]"></div>
+<div class="w-3 h-3 rounded-full bg-[#ffbd2e]"></div>
+<div class="w-3 h-3 rounded-full bg-[#27c93f]"></div>
+</div>
+<span class="ml-4 text-[12px] font-medium text-[#ccc] font-mono tracking-tight">cloudgrid-sh — 80x24</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex">
+<button class="px-3 py-1 text-[11px] font-bold text-white bg-[#1e1e1e] rounded-sm mr-2">Main Output</button>
+<button class="px-3 py-1 text-[11px] font-medium text-[#888] hover:text-[#ccc]">Network Logs</button>
+</div>
+<button class="flex items-center gap-1 px-2 py-0.5 text-[11px] font-bold text-[#888] hover:text-white transition-colors bg-[#444] rounded">
+<span class="material-symbols-outlined text-[14px]" data-icon="delete_sweep">delete_sweep</span>
+                        Clear
+                    </button>
+</div>
+</div>
+<!-- Terminal Content -->
+<div class="h-[400px] p-6 font-code text-[14px] overflow-y-auto custom-scrollbar">
+<div class="space-y-1.5">
+<p class="text-[#27c93f] mb-3">CloudGrid Command Shell v3.0.1 (Stable Build)</p>
+<p class="text-[#555]">---</p>
+<div class="flex gap-4">
+<span class="text-[#666] shrink-0">[10:45:21]</span>
+<span class="text-[#eee]">Initializing core audit engine...</span>
+</div>
+<div class="flex gap-4">
+<span class="text-[#666] shrink-0">[10:45:22]</span>
+<span class="text-[#4da6ff]">INFO: Establishing secure connection to AWS-East-1...</span>
+</div>
+<div class="flex gap-4">
+<span class="text-[#666] shrink-0">[10:45:23]</span>
+<span class="text-[#eee]">Authentication verified. User: AWS-Admin</span>
+</div>
+<div class="flex gap-4">
+<span class="text-[#666] shrink-0">[10:45:23]</span>
+<span class="text-[#ffbd2e]">WARN: 2 legacy API endpoints detected in scan scope.</span>
+</div>
+<div class="flex gap-4">
+<span class="text-[#666] shrink-0">[10:45:24]</span>
+<span class="text-[#eee]">Loading vulnerability signatures v2023.11...</span>
+</div>
+<div class="flex gap-4">
+<span class="text-[#666] shrink-0">[10:45:25]</span>
+<span class="text-[#eee]">Waiting for operator input...</span>
+</div>
+<div class="mt-6 flex items-center gap-3">
+<span class="text-[#ff9900] font-bold">cloudgrid_admin:</span>
+<span class="text-[#eee] opacity-90">_</span>
+<span class="animate-pulse w-2 h-5 bg-[#eee] opacity-50"></span>
+</div>
+</div>
+</div>
+<!-- Footer Info -->
+<div class="px-4 py-1.5 bg-[#1e1e1e] flex items-center justify-between text-[11px] font-mono text-[#666]">
+<span>Connected: us-east-1a</span>
+<span>Shell: /bin/cg-sh</span>
+</div>
+</div>
+</section>
+</div>
+</main>
+</body></html>

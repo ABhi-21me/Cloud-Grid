@@ -27,6 +27,14 @@ const Scan = sequelize.define('Scan', {
     type: DataTypes.STRING(100),
     defaultValue: 'manual',
   },
+  userId: {
+    type: DataTypes.INTEGER.UNSIGNED,
+    allowNull: true,
+  },
+  awsCredentialId: {
+    type: DataTypes.INTEGER.UNSIGNED,
+    allowNull: true,
+  },
 }, {
   tableName: 'scans',
   timestamps: true,
