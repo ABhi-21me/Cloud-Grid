@@ -5,11 +5,11 @@
   "type": "module",
   "description": "Cloud Grid - AI-Driven Self-Healing Infrastructure Dashboard",
   "scripts": {
-    "shiva": "concurrently \"node server.js\" \"vite\"",
-    "server": "node server.js",
-    "client": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
+    "shiva": "concurrently \"npm run start --prefix Backend\" \"npm run dev --prefix Frontend\"",
+    "server": "npm run start --prefix Backend",
+    "client": "npm run dev --prefix Frontend",
+    "build": "npm run build --prefix Frontend",
+    "preview": "npm run preview --prefix Frontend"
   },
   "devDependencies": {
     "vite": "^5.4.0"
