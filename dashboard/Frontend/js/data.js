@@ -5,7 +5,9 @@
    ============================================ */
 import { getToken, logout, getActiveCredentialId, getActiveRegion, setActiveRegion } from './auth.js';
 
-const API = '/api';
+import { API_BASE } from './config.js';
+
+const API = `${API_BASE}/api`;
 
 const API_CACHE = new Map();
 const CACHE_TTL = 30000; // 30 seconds cache for dashboard data

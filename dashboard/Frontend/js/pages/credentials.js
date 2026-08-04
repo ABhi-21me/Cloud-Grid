@@ -5,6 +5,7 @@
 import { getToken, getActiveCredentialId, setActiveCredentialId, setActiveCredentialLabel, setActiveRegion } from '../auth.js';
 import { escapeHTML } from '../utils/security.js';
 import { clearApiCache } from '../data.js';
+import { API_BASE } from '../config.js';
 
 async function credentialFetch(path, options = {}) {
   const token = getToken();
@@ -14,7 +15,7 @@ async function credentialFetch(path, options = {}) {
   if (options.body) {
     headers['Content-Type'] = 'application/json';
   }
-  const resp = await fetch(`/api/credentials${path}`, {
+  const resp = await fetch(`${API_BASE}/api/credentials${path}`, {
     ...options,
     headers: {
       ...headers,
@@ -523,7 +524,7 @@ window.handleEditCredential = async function (e) {
 
   try {
     const token = getToken();
-    const resp = await fetch(`/api/credentials/${id}`, {
+    const resp = await fetch(`${API_BASE}/api/credentials/${id}`, {
       method: 'PUT',
       headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({ label: newLabel, snsTopicArn: newSns })
@@ -559,7 +560,7 @@ window.setDefaultCredential = async function (id, event) {
 
   try {
     const token = getToken();
-    const resp = await fetch(`/api/credentials/${id}/default`, {
+    const resp = await fetch(`${API_BASE}/api/credentials/${id}/default`, {
       method: 'PATCH',
       headers: { 'Authorization': `Bearer ${token}` },
     });
@@ -568,7 +569,7 @@ window.setDefaultCredential = async function (id, event) {
       clearApiCache();
       // Find the credential details to update active state
       try {
-        const listResp = await fetch('/api/credentials', {
+        const listResp = await fetch(`${API_BASE}/api/credentials`, {
           headers: { 'Authorization': `Bearer ${token}` }
         });
         if (listResp.ok) {
@@ -615,7 +616,7 @@ window.deleteCredential = async function (id) {
 
   try {
     const token = getToken();
-    const resp = await fetch(`/api/credentials/${id}`, {
+    const resp = await fetch(`${API_BASE}/api/credentials/${id}`, {
       method: 'DELETE',
       headers: { 'Authorization': `Bearer ${token}` },
     });

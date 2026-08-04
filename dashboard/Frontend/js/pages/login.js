@@ -5,6 +5,7 @@
    fixed blur orbs, thin scanline, and equal 50/50 split layout.
    ============================================ */
 import { setToken, setUser } from '../auth.js';
+import { API_BASE } from '../config.js';
 
 // ── Inject / remove the light-theme body override ─────────────────
 function applyLoginTheme() {
@@ -411,7 +412,7 @@ window.handleLogin = async function (e) {
   errorEl.style.display = 'none';
 
   try {
-    const resp = await fetch('/api/auth/login', {
+    const resp = await fetch(`${API_BASE}/api/auth/login`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email, password }),

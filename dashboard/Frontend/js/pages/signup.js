@@ -5,6 +5,7 @@
    cloud icon header badge, and password strength meter.
    ============================================ */
 import { setToken, setUser } from '../auth.js';
+import { API_BASE } from '../config.js';
 
 // ── Inject / remove the light-theme body override ─────────────────
 function applySignupTheme() {
@@ -410,7 +411,7 @@ window.handleSignup = async function (e) {
   errorEl.style.display = 'none';
 
   try {
-    const resp = await fetch('/api/auth/signup', {
+    const resp = await fetch(`${API_BASE}/api/auth/signup`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ name, email, password }),
