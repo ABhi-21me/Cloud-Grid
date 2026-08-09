@@ -1,6 +1,12 @@
-# ☁️ Cloud_Grid: AI-Driven Self-Healing Cloud Infrastructure
+# ☁️ Cloud Grid: AI-Driven Self-Healing Cloud Infrastructure
 
-> A "Digital Immune System" for cloud infrastructure using AWS and Amazon Bedrock
+> An AI-driven Cloud-Native Application Protection Platform (CNAPP) that detects, analyzes, and autonomously remediates cloud security threats using AWS and Amazon Bedrock.
+
+---
+
+## Overview
+
+Cloud Grid continuously monitors cloud infrastructure for security threats — port exposure, misconfigurations, cryptojacking, and IAM privilege escalation — and closes the loop by automatically remediating them, rather than stopping at detection and alerting like traditional CSPM tools.
 
 ---
 
@@ -8,35 +14,15 @@
 
 ![Architecture Diagram](architecture.png)
 
+The system follows a three-phase pipeline:
 
-                         DATA FLOW SUMMARY
-                         ─────────────────
-
-    EC2 ──▶ SSM Agent ──▶ CloudWatch Logs ──▶ EventBridge (cron)
-                                                    │
-                                                    ▼
-                                              Lambda Function
-                                                    │
-                                          ┌─────────┴─────────┐
-                                          ▼                   │
-                                    Amazon Bedrock            │
-                                    (AI Analysis)            │
-                                          │                   │
-                                          ▼                   │
-                                    JSON Response             │
-                                    {issue, action,           │
-                                     command}                 │
-                                          │                   │
-                                          ▼                   │
-                                    SSM Run Command ◀─────────┘
-                                          │
-                                          ▼
-                                    EC2 (Remediated)
-```
+1. **Sense** — EC2 instances stream system logs, SSH activity, open ports, and patch status via SSM Agent into CloudWatch Logs.
+2. **Analyze** — EventBridge triggers an AWS Lambda function on a schedule, which fetches recent logs and sends them to Amazon Bedrock for threat analysis. Bedrock returns a structured JSON verdict (issue, severity, action, remediation command).
+3. **Remediate** — Lambda triggers SSM Automation to execute the remediation directly on the affected instance — blocking IPs, reverting configs, restarting services — closing the loop without human intervention.
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 Cloud_Grid/
@@ -54,14 +40,23 @@ Cloud_Grid/
     ├── implementation-guide.md        # Step-by-step guide
     ├── bedrock-prompt-guide.md        # AI prompt engineering
     ├── project-report.md              # College format report
-    ├── ppt-content.md                 # 10-12 slide content
+    ├── ppt-content.md                 # Slide content
     ├── viva-qa.md                     # Viva Q&A prep
-    └── resume-bullets.md             # Resume points
+    └── resume-bullets.md              # Resume points
 ```
 
 ---
 
-## 🚀 Quick Start
+## Security Layer
+
+- IAM roles — no hardcoded credentials
+- Security groups restricting inbound access
+- Optional VPC private subnet isolation
+- CloudTrail audit logging
+
+---
+
+## Quick Start
 
 ```bash
 # 1. Configure AWS CLI
@@ -88,6 +83,6 @@ aws logs describe-log-groups --log-group-name-prefix CloudGrid
 
 ---
 
-## 📄 License
+## License
 
 MIT License — Built for educational purposes.
